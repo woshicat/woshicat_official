@@ -1,23 +1,45 @@
 "use server"
 
-import Client from 'shopify-buy';
+// import Client from 'shopify-buy';
+import { createStorefrontApiClient } from '@shopify/storefront-api-client';
 import { cookies } from 'next/headers';
 
 const shopify_domain = process.env.SHOPIFY_STORE_DOMAIN;
 const shopify_token = process.env.SHOPIFY_TOKEN;
 
-const client = Client.buildClient({
-  domain: shopify_domain!,
-  storefrontAccessToken: shopify_token!,
-  apiVersion: '2024-01'
+// const client = Client.buildClient({
+//   domain: shopify_domain!,
+//   storefrontAccessToken: shopify_token!,
+//   apiVersion: '2025-04'
+// });
+const client = createStorefrontApiClient({
+  storeDomain: shopify_domain!,
+  publicAccessToken: shopify_token!,
+  apiVersion: '2025-01',
 });
 
-async function getProducts(client: Client): Promise<any[]> {
+const productsQuery = `
+  query {
+    products(first: 10) {
+      edges {
+        node {
+          id
+          handle
+          title
+          # any other product object fields
+        }
+      }
+    }
+  }
+`;
+
+async function getProducts(): Promise<any[]> {
   try {
-    const products = await client.product.fetchAll();
+    const { data, errors, extensions } = await client.request(productsQuery);
+    console.log(data.products);
     
     // Extract necessary information from each product
-    const serializedProducts = products.map((product) => {
+    const serializedProducts = data.map((product: any) => {
       const imagesLength = product.images.length - 1;
       const image = product.images[0];
       const image2 = product.images[7] ? product.images[7] : product.images[imagesLength];
@@ -54,13 +76,31 @@ async function getProducts(client: Client): Promise<any[]> {
   }
 };
 
+const collectionsQuery = `query {
+    collections(first: 10) {
+      edges {
+        node {
+          id
+          
+        }
+      }
+    }
+  }`
+
 export async function getCollectionNames() {
   try {
-    const collectionList = await client.collection.fetchAllWithProducts();
-    const collectionNames = collectionList.map((names) => {
-      return names.handle;
-    })
+    const collectionList = await client.fetch(collectionsQuery);
+    if (collectionList.ok) {
+      const data = await collectionList.json();
+
+      const collectionNames = data.data.map((names: any) => {
+        return names.collections.edges.node.handle;
+      })
+    
     return collectionNames;
+    }
+
+    
   } catch (error) {
     console.error('Error fetching collection:', error);
     throw error;
