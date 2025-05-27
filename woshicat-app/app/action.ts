@@ -36,10 +36,9 @@ const productsQuery = `
 async function getProducts(): Promise<any[]> {
   try {
     const { data, errors, extensions } = await client.request(productsQuery);
-    console.log(data.products);
     
     // Extract necessary information from each product
-    const serializedProducts = data.map((product: any) => {
+    const serializedProducts = data.edges.map((product: any) => {
       const imagesLength = product.images.length - 1;
       const image = product.images[0];
       const image2 = product.images[7] ? product.images[7] : product.images[imagesLength];
@@ -275,7 +274,7 @@ export async function getItemCollectionByID(productID: string) {
 
 export async function getServerProductsProps(): Promise<{ products?: any[]; error?: any }> {
   try {
-    const products = await getProducts(client);
+    const products = await getProducts();
     return { products };
   } catch (error) {
     console.error('Error fetching products:', error);
