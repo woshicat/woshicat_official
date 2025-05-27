@@ -20,13 +20,42 @@ const client = createStorefrontApiClient({
 
 const productsQuery = `
   query {
-    products(first: 10) {
-      edges {
-        node {
-          id
-          handle
-          title
-          # any other product object fields
+    {
+      products(first: 20) {
+        edges {
+          node {
+            id
+            handle
+            title
+            totalInventory
+            collections {
+              edges {
+                node {
+                  title
+                  handle
+                }
+              }
+            }
+            priceRangeV2 {
+              maxVariantPrice {
+                amount
+              }
+            }
+            description
+            images(first: 10) {
+              pageInfo {
+                hasNextPage
+                hasPreviousPage
+              }
+              edges {
+                cursor
+                node {
+                  originalSrc
+                  id
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -36,34 +65,17 @@ const productsQuery = `
 async function getProducts(): Promise<any[]> {
   try {
     const { data, errors, extensions } = await client.request(productsQuery);
-    
     // Extract necessary information from each product
-    const serializedProducts = data.edges.map((product: any) => {
-      const imagesLength = product.images.length - 1;
-      const image = product.images[0];
-      const image2 = product.images[7] ? product.images[7] : product.images[imagesLength];
-
-      const plainImage = {
-        url: image?.src || '',
-        altText: image?.altText || '',
-        // Add other image properties as needed
-      };
-
-      const plainImage2 = {
-        url: image2?.src || '',
-        altText: image2?.altText || '',
-        // Add other image properties as needed
-      };
+    const serializedProducts = data.products.map((product: any) => {
+      
 
       return {
-        id: product.id,
-        handle: product.handle,
-        name: product.title,
-        price: Number(product.variants[0]?.price.amount).toFixed(2) || 0, // Adjust this based on your product structure
-        image: plainImage,
-        image2: plainImage2,
-        drop: product.productType,
-        available: !!product.availableForSale,
+        id: product.node.id,
+        handle: product.node.handle,
+        name: product.node.title,
+        price: Number(product.node.priceRangeV2.maxVariantPrice.amount).toFixed(2) || 0, // Adjust this based on your product structure
+        inventory: product.node.totalInventory,
+        collection: product.node.collections.edges.node.handle
         
       };
     });
