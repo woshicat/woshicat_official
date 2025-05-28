@@ -67,7 +67,10 @@ async function getProducts(): Promise<any[]> {
     const { data, errors, extensions } = await client.request(productsQuery);
     // Extract necessary information from each product
     const serializedProducts = data.products.map((product: any) => {
-      
+      const images = product.images.edges.map((node: { originalSrc: string; altText: string; }) => ({
+        url: node.originalSrc || '',
+        altText: node.altText || ''
+      }));   
 
       return {
         id: product.node.id,
@@ -75,7 +78,8 @@ async function getProducts(): Promise<any[]> {
         name: product.node.title,
         price: Number(product.node.priceRangeV2.maxVariantPrice.amount).toFixed(2) || 0, // Adjust this based on your product structure
         inventory: product.node.totalInventory,
-        collection: product.node.collections.edges.node.handle
+        collection: product.node.collections.edges.node.handle,
+        images: images
         
       };
     });
@@ -118,171 +122,171 @@ export async function getCollectionNames() {
   }
 }
 
-async function getCollectionID(collectionName: string): Promise<any> {
-  try {
-    const collection = await client.collection.fetchAllWithProducts();
-    // Extract necessary information from each product
-    const collectionID = collection.filter(collection => {
-    // Condition to filter products, e.g., filter by a specific collection
-    return collection.handle === collectionName; // Replace with your condition
-  }).map((groupCollection) => {
-      return groupCollection.id;
-  });
+// async function getCollectionID(collectionName: string): Promise<any> {
+//   try {
+//     const collection = await client.collection.fetchAllWithProducts();
+//     // Extract necessary information from each product
+//     const collectionID = collection.filter(collection => {
+//     // Condition to filter products, e.g., filter by a specific collection
+//     return collection.handle === collectionName; // Replace with your condition
+//   }).map((groupCollection) => {
+//       return groupCollection.id;
+//   });
 
-  return collectionID[0];
+//   return collectionID[0];
 
-  } catch (error) {
-    console.error('Error fetching collection:', error);
-    throw error;
-  }
-}
+//   } catch (error) {
+//     console.error('Error fetching collection:', error);
+//     throw error;
+//   }
+// }
 
-async function getCollection(collectionName: string) {
-  try {
-    const collectionID = await getCollectionID(collectionName);
-    const collectionItems = await client.collection.fetchWithProducts(collectionID);
-    // Extract necessary information from each product
-    const serializedProducts = collectionItems.products.map((product) => {
-      const imagesLength = product.images.length - 1;
-      const image = product.images[0];
-      const image2 = product.images[7] ? product.images[7] : product.images[imagesLength];
+// async function getCollection(collectionName: string) {
+//   try {
+//     const collectionID = await getCollectionID(collectionName);
+//     const collectionItems = await client.collection.fetchWithProducts(collectionID);
+//     // Extract necessary information from each product
+//     const serializedProducts = collectionItems.products.map((product) => {
+//       const imagesLength = product.images.length - 1;
+//       const image = product.images[0];
+//       const image2 = product.images[7] ? product.images[7] : product.images[imagesLength];
 
-      const plainImage = {
-        url: image?.src || '',
-        altText: image?.altText || '',
-        // Add other image properties as needed
-      };
+//       const plainImage = {
+//         url: image?.src || '',
+//         altText: image?.altText || '',
+//         // Add other image properties as needed
+//       };
 
-      const plainImage2 = {
-        url: image2?.src || '',
-        altText: image2?.altText || '',
-      }
+//       const plainImage2 = {
+//         url: image2?.src || '',
+//         altText: image2?.altText || '',
+//       }
 
-      return {
-        id: product.id,
-        handle: product.handle,
-        name: product.title,
-        image: plainImage,
-        image2: plainImage2,
-        collection: collectionName,
-        price: Number(product.variants[0].price.amount).toFixed(2),
-        available: !!product.availableForSale,
-        drop: product.productType,
-        bundleID: product.vendor
-        // add more properties as needed
-      };
-    });
+//       return {
+//         id: product.id,
+//         handle: product.handle,
+//         name: product.title,
+//         image: plainImage,
+//         image2: plainImage2,
+//         collection: collectionName,
+//         price: Number(product.variants[0].price.amount).toFixed(2),
+//         available: !!product.availableForSale,
+//         drop: product.productType,
+//         bundleID: product.vendor
+//         // add more properties as needed
+//       };
+//     });
 
-    return serializedProducts;
-  } catch (error) {
-    console.error('Error fetching collection:', error);
-    throw error;
-  }
-}
+//     return serializedProducts;
+//   } catch (error) {
+//     console.error('Error fetching collection:', error);
+//     throw error;
+//   }
+// }
 
-async function getProductByHandle(productHandle: string) {
-  try {
-    // Images and Video function: Could just add the video directly to website instead of through shopify?
+// async function getProductByHandle(productHandle: string) {
+//   try {
+//     // Images and Video function: Could just add the video directly to website instead of through shopify?
 
-    const item = await client.product.fetchByHandle(productHandle);
-    // Map each image to an object containing URL and altText
-    const images = item.images.map(image => ({
-      url: image?.src || '',
-      altText: image.altText || ''
-      // Add other image properties as needed
-    }));   
+//     const item = await client.product.fetchByHandle(productHandle);
+//     // Map each image to an object containing URL and altText
+//     const images = item.images.map(image => ({
+//       url: image?.src || '',
+//       altText: image.altText || ''
+//       // Add other image properties as needed
+//     }));   
 
-    const options = item.options.map(option => ({
-      id: option.id,
-      name: option.name,
-      values: option.values,
-    }))
+//     const options = item.options.map(option => ({
+//       id: option.id,
+//       name: option.name,
+//       values: option.values,
+//     }))
 
-    const sizes: string[] = [];
-    const colors: string[] = [];
+//     const sizes: string[] = [];
+//     const colors: string[] = [];
 
-    // Iterate over the options
-    for (const option of options) {
-      // Check if the option is for size
-      if (option.name.toLowerCase() === 'size') {
-          // Iterate over the values and add them to the sizes array
-          for (const value of option.values as unknown as { value: string }[]) {
-              sizes.push(value.value);
-          }
-      } else if (option.name.toLowerCase() === 'color') {
-          // Iterate over the values and add them to the colors array
-          for (const value of option.values as unknown as { value: string }[]) {
-              colors.push(value.value);
-          }
-      }
-    }
+//     // Iterate over the options
+//     for (const option of options) {
+//       // Check if the option is for size
+//       if (option.name.toLowerCase() === 'size') {
+//           // Iterate over the values and add them to the sizes array
+//           for (const value of option.values as unknown as { value: string }[]) {
+//               sizes.push(value.value);
+//           }
+//       } else if (option.name.toLowerCase() === 'color') {
+//           // Iterate over the values and add them to the colors array
+//           for (const value of option.values as unknown as { value: string }[]) {
+//               colors.push(value.value);
+//           }
+//       }
+//     }
     
-    // Map each variant to an object containing its details
-    const variants = item.variants.map(variant => ({
-      id: variant.id,
-      title: variant.title,
-      price: Number(variant.price.amount).toFixed(2),
-      available: (variant as any).available, 
-      // TS doesn't see available as a field for ProductVariant. Can use 'variant as any' to bypass!
-    }));
+//     // Map each variant to an object containing its details
+//     const variants = item.variants.map(variant => ({
+//       id: variant.id,
+//       title: variant.title,
+//       price: Number(variant.price.amount).toFixed(2),
+//       available: (variant as any).available, 
+//       // TS doesn't see available as a field for ProductVariant. Can use 'variant as any' to bypass!
+//     }));
 
-    return {
-      id: item.id,
-      handle: item.handle,
-      name: item.title,
-      size: sizes,
-      color: colors,
-      price: Number(item.variants[0]?.price.amount).toFixed(2) || 0, // Adjust this based on your product structure
-      variants: variants,
-      image: images,
-      available: (item as any).available, // same for item.available
-      description: item.description, // item description, update in shopify product listing
-      collection: item.productType,
-    };
-  } catch (error) {
-    console.error('Error fetching products:', error);
-    throw error;
-  }
-}
+//     return {
+//       id: item.id,
+//       handle: item.handle,
+//       name: item.title,
+//       size: sizes,
+//       color: colors,
+//       price: Number(item.variants[0]?.price.amount).toFixed(2) || 0, // Adjust this based on your product structure
+//       variants: variants,
+//       image: images,
+//       available: (item as any).available, // same for item.available
+//       description: item.description, // item description, update in shopify product listing
+//       collection: item.productType,
+//     };
+//   } catch (error) {
+//     console.error('Error fetching products:', error);
+//     throw error;
+//   }
+// }
 
-export async function getProductsByID(productID: string) {
-  try {
-    const item = await client.product.fetch(productID);
+// export async function getProductsByID(productID: string) {
+//   try {
+//     const item = await client.product.fetch(productID);
     
-    return {
-      id: item.id,
-      handle: item.handle,
-      name: item.title,
-      price: Number(item.variants[0]?.price.amount).toFixed(2) || 0, // Adjust this based on your product structure
-      image: item.images[0],
-      variantImage: item.variants[0]?.image?.src || null,
-      available: (item as any).available, // same for item.available
-      description: item.description, // item description, update in shopify product listing
-      collection: item.productType,
-    };
-  } catch (error) {
-    console.error('Error fetching product by ID');
-    throw error;
-  }
+//     return {
+//       id: item.id,
+//       handle: item.handle,
+//       name: item.title,
+//       price: Number(item.variants[0]?.price.amount).toFixed(2) || 0, // Adjust this based on your product structure
+//       image: item.images[0],
+//       variantImage: item.variants[0]?.image?.src || null,
+//       available: (item as any).available, // same for item.available
+//       description: item.description, // item description, update in shopify product listing
+//       collection: item.productType,
+//     };
+//   } catch (error) {
+//     console.error('Error fetching product by ID');
+//     throw error;
+//   }
     
-}
+// }
 
-export async function getItemCollectionByID(productID: string) {
-  try {
-    const item = await client.product.fetch(productID);
+// export async function getItemCollectionByID(productID: string) {
+//   try {
+//     const item = await client.product.fetch(productID);
     
-    return {
-      id: item.id,
-      handle: item.handle,
-      collection: item.productType,
+//     return {
+//       id: item.id,
+//       handle: item.handle,
+//       collection: item.productType,
       
-    };
-  } catch (error) {
-    console.error('Error fetching product by ID');
-    throw error;
-  }
+//     };
+//   } catch (error) {
+//     console.error('Error fetching product by ID');
+//     throw error;
+//   }
     
-}
+// }
 
 export async function getServerProductsProps(): Promise<{ products?: any[]; error?: any }> {
   try {
