@@ -1,7 +1,7 @@
 "use server"
 
 // import Client from 'shopify-buy';
-import { createStorefrontApiClient } from '@shopify/storefront-api-client';
+import { createStorefrontApiClient as shopify } from '@shopify/storefront-api-client';
 import { cookies } from 'next/headers';
 
 const shopify_domain = process.env.SHOPIFY_STORE_DOMAIN;
@@ -12,15 +12,14 @@ const shopify_token = process.env.SHOPIFY_TOKEN;
 //   storefrontAccessToken: shopify_token!,
 //   apiVersion: '2025-04'
 // });
-const client = createStorefrontApiClient({
+const client = shopify({
   storeDomain: shopify_domain!,
   publicAccessToken: shopify_token!,
   apiVersion: '2025-01',
 });
 
 const productsQuery = `
-  query {
-    {
+    query {
       products(first: 20) {
         edges {
           node {
@@ -28,7 +27,7 @@ const productsQuery = `
             handle
             title
             totalInventory
-            collections {
+            collections(first: 5) {
               edges {
                 node {
                   title
@@ -36,7 +35,7 @@ const productsQuery = `
                 }
               }
             }
-            priceRangeV2 {
+            priceRange {
               maxVariantPrice {
                 amount
               }
@@ -59,14 +58,14 @@ const productsQuery = `
         }
       }
     }
-  }
 `;
 
 async function getProducts(): Promise<any[]> {
+  const { data, errors } = await client.request(productsQuery);
   try {
-    const { data, errors, extensions } = await client.request(productsQuery);
+
     // Extract necessary information from each product
-    const serializedProducts = data.products.map((product: any) => {
+    const serializedProducts = data.data.products.edges.map((product: any) => {
       const images = product.images.edges.map((node: { originalSrc: string; altText: string; }) => ({
         url: node.originalSrc || '',
         altText: node.altText || ''
@@ -76,7 +75,7 @@ async function getProducts(): Promise<any[]> {
         id: product.node.id,
         handle: product.node.handle,
         name: product.node.title,
-        price: Number(product.node.priceRangeV2.maxVariantPrice.amount).toFixed(2) || 0, // Adjust this based on your product structure
+        price: Number(product.node.priceRange.maxVariantPrice.amount).toFixed(2) || 0, // Adjust this based on your product structure
         inventory: product.node.totalInventory,
         collection: product.node.collections.edges.node.handle,
         images: images
@@ -87,6 +86,7 @@ async function getProducts(): Promise<any[]> {
     return serializedProducts.reverse();
   } catch (error) {
     console.error('Error fetching products:', error);
+    console.log(errors?.graphQLErrors)
     throw error;
   }
 };
@@ -102,25 +102,25 @@ const collectionsQuery = `query {
     }
   }`
 
-export async function getCollectionNames() {
-  try {
-    const collectionList = await client.fetch(collectionsQuery);
-    if (collectionList.ok) {
-      const data = await collectionList.json();
+// export async function getCollectionNames() {
+//   try {
+//     const collectionList = await client.fetch(collectionsQuery);
+//     if (collectionList.ok) {
+//       const data = await collectionList.json();
 
-      const collectionNames = data.data.map((names: any) => {
-        return names.collections.edges.node.handle;
-      })
+//       const collectionNames = data.data.map((names: any) => {
+//         return names.collections.edges.node.handle;
+//       })
     
-    return collectionNames;
-    }
+//     return collectionNames;
+//     }
 
     
-  } catch (error) {
-    console.error('Error fetching collection:', error);
-    throw error;
-  }
-}
+//   } catch (error) {
+//     console.error('Error fetching collection:', error);
+//     throw error;
+//   }
+// }
 
 // async function getCollectionID(collectionName: string): Promise<any> {
 //   try {
