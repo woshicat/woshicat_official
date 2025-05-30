@@ -1,7 +1,7 @@
 'use client'
 // CollectionCards.tsx
 import React, { useEffect, useState } from 'react';
-import { getServerCollectionProps } from '../action';
+import { getServerCollectionProps } from '../server_actions/action';
 import Link from 'next/link';
 import FadeInImage from './animationComps/FadeInImages';
 import Image from 'next/image';

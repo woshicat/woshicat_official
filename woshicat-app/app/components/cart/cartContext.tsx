@@ -2,7 +2,7 @@
 
 // cartContext.tsx
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { displayCart } from '@/app/action';
+import { displayCart } from '@/app/server_actions/action';
 
 interface CartContextType {
   cartOpen: boolean;

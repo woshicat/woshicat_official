@@ -1,14 +1,14 @@
 'use client'
 // ProductCards.tsx
 import React, { useEffect, useState } from 'react';
-import { getCollectionNames, getServerProductsProps } from '../action';
+import { getCollectionNamesHelper, getServerProductsProps } from '../server_actions/action';
 import Link from 'next/link';
 import FadeInImage from './animationComps/FadeInImages';
 import Image from 'next/image';
 
 const ProductCards = () => {
   const [products, setProducts] = useState<any[]>([]);
-  const [collectionList, setCollectionList] = useState<string[]>([]);
+  const [collectionList, setCollectionList] = useState<any[]>([]);
   const [error, setError] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [filter, setFilter] = useState<string>('all-products');
@@ -27,18 +27,13 @@ const ProductCards = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const { products, error } = await getServerProductsProps();
-        const collections = await getCollectionNames();
-        if (error) {
-          setError(error);
-        } else {
-          const validProducts = products?.filter(hasCollectionName => {
-            return hasCollectionName.drop !== '';
-          })
-
-          setProducts(validProducts || []);
-          setCollectionList(collections || []);
-        }
+        const products = await getServerProductsProps();  
+        const collections = await getCollectionNamesHelper();
+        const validProducts = products.filter((product: { collection: string | undefined; }) => {
+          return product.collection !== undefined;
+        })
+        setProducts(validProducts || []);
+        setCollectionList(collections || []);
       } catch (error) {
         console.error('Error fetching server component props:', error);
         setError(error);
@@ -90,7 +85,7 @@ const ProductCards = () => {
             .replace(/ {1,}/g, ' ')
             .toLowerCase()
             .split('-')
-            .map(word => {
+            .map((word: string) => {
               if (word !== 'and') {
                 return word[0].toUpperCase() + word.slice(1)
               } else {
@@ -120,7 +115,7 @@ const ProductCards = () => {
           if (filter === 'all-products') return true;
 
           // Match the collection name
-          return product.drop.includes(filter) ;
+          return product.collection === filter;
         }).map((product) => (
           // Render each product item
           <FadeInImage key={product.name}>
@@ -130,20 +125,20 @@ const ProductCards = () => {
             <div className={`absolute top-0 right-0 p-2 m-1 text-white bg-red-800 pointer-events-none ${!product.available ? '' : 'hidden'}`}>Sold Out!</div>
             
             <div className={`bg-white flex justify-center overflow-hidden`}>
-              <Link className='w-full flex justify-center bg-white' href={`/collections/${product.drop}/${product.handle}`} passHref>
+              <Link className='w-full flex justify-center bg-white' href={`/collections/${product.collection.handle}/${product.handle}`} passHref>
               {/* Render product details */}
               <div className='relative aspect-square flex justify-center items-center'>
                 {/* Default product image */}
                 <img 
-                  src={product.image.url} 
-                  alt={product.image.altText} 
+                  src={product.images[0].url} 
+                  alt={product.images[0].altText} 
                   className={`${product.handle.includes('shirt', 'hoodie') ? 'object-contain' : 'object-cover'} h-full w-full transition-opacity duration-500 ease-in-out sm:hover:opacity-0`}
                 />
                 
                 {/* Hover image */}
                 <img 
-                  src={product.image2.url} 
-                  alt={product.image2.altText} 
+                  src={product.images[3].url} 
+                  alt={product.images[3].altText} 
                   className={`object-contain max-sm:hidden absolute top-0 left-0 w-full h-full opacity-0 transition-opacity duration-125 ease-in-out bg-white sm:hover:opacity-100`}
                 />
               </div>

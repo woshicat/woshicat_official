@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { addToCart, getServerItemProps } from '@/app/action';
+import { addToCart, getServerItemProps } from '@/app/server_actions/action';
 import { Carousel } from "@material-tailwind/react";
 import ProductDescription from '../product-description';
 import Image from 'next/image';

@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { incrementQuantity, decrementQuantity, removeItemCart, getItemQuantityCart } from '@/app/action';
+import { incrementQuantity, decrementQuantity, removeItemCart, getItemQuantityCart } from '@/app/server_actions/action';
 import { useCart } from './cartContext';
 import Image from 'next/image';
 

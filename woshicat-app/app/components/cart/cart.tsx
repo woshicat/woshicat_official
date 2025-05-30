@@ -1,6 +1,6 @@
 'use client';
 // import Link from "next/link";
-import { FinalCheckout } from "@/app/action";
+import { FinalCheckout } from "@/app/server_actions/action";
 import { useCart } from './cartContext';
 import QuantityAdjuster from "./cartItemModify";
 import React, { useRef, useEffect } from 'react';
