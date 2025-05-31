@@ -6,7 +6,8 @@ import Image from "next/image";
 import { getCollectionInfoHelper } from "@/app/server_actions/action";
 
 interface DisplayProps {
-  addClass: string
+  addClass: string,
+  
 }
 
 const CollectionListing: React.FC<DisplayProps> = ({ addClass }) => {
