@@ -1,7 +1,6 @@
 'use client';
 
 import CollectionCards from "@/app/components/collection-cards";
-import CoverHeader from "@/app/components/heroImageInsert";
 
 const MetroDaydreams = () => {
   
@@ -9,18 +8,10 @@ const MetroDaydreams = () => {
     <>
     <main className="flex justify-center w-screen grid grid-cols-8">
       {/* */}
-      <div className="col-span-8 relative h-64 mb-8 overflow-hidden">
-        <CoverHeader
-          src={'/media/graphics/Metro Header.png'} 
-          alt={'metro daydreams header'}
-          header={'Metro Daydreams'}
-          additional="object-cover inset-0 h-full w-full"
-        />
-        
-      </div>
-      <div className="grid col-span-8">
-        <div className="flex justify-start h-fit w-full p-1" id='products'>
-          <CollectionCards collection={'metro-daydreams'}/>
+      
+      <div className="col-span-8">
+        <div className="flex flex-col justify-center h-fit w-full" id='products'>
+          <CollectionCards collectionHandle={'metro-daydreams'}/>
         </div>
       </div>
       

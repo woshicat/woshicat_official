@@ -11,7 +11,7 @@ const ProductCards = () => {
   const [collectionList, setCollectionList] = useState<any[]>([]);
   const [error, setError] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [filter, setFilter] = useState<string>('all-products');
+  const [filter, setFilter] = useState<string>('All Products');
 
   const filterClick = (x: string) => {
     setFilter(x);
@@ -54,46 +54,22 @@ const ProductCards = () => {
     <div 
       className={`w-full md:w-4/5 flex items-center justify-start mx-auto text-2xl font-semibold mt-8`}
     >
-      {`Shop / ${filter.trim()
-            .replace(/ {1,}/g, ' ')
-            .toLowerCase()
-            .split('-')
-            .map(word => {
-              if (word !== 'and') {
-                return word[0].toUpperCase() + word.slice(1)
-              } else {
-                return word
-              }
-              })
-            .join(' ')}`}
+      {`Shop / ${filter}`}
     </div>
     <div className='hidden mx-auto w-4/5 lg:flex gap-4 items-center justify-start mb-8'>
       <div>
         {`Filter by Collection:`}
       </div>
-      <button onClick={() => filterClick('all-products')} className={`border-transparent border-2 ${filter === 'all-products' ? '' : 'opacity-50'}`}>
+      <button onClick={() => filterClick('All Products')} className={`border-transparent border-2 ${filter === 'All Products' ? '' : 'opacity-50'}`}>
         {`All Products`}
       </button>
-      {collectionList.map((collectionHandle) => (
+      {collectionList.map((collection) => (
         <button 
-          key={collectionHandle} 
-          onClick={() => filterClick(collectionHandle)}
-          className={`border-transparent border-2 ${filter === collectionHandle ? '' : 'opacity-50'}`}
+          key={collection.id} 
+          onClick={() => filterClick(collection.title)}
+          className={`border-transparent border-2 ${filter === collection.title ? '' : 'opacity-50'}`}
         >
-          {`${collectionHandle
-            .trim()
-            .replace(/ {1,}/g, ' ')
-            .toLowerCase()
-            .split('-')
-            .map((word: string) => {
-              if (word !== 'and') {
-                return word[0].toUpperCase() + word.slice(1)
-              } else {
-                return word
-              }
-              })
-            .join(' ')
-          }`}
+          {`${collection.title}`}
         </button>
       ))}
       
@@ -112,10 +88,10 @@ const ProductCards = () => {
         {/* Render your products here using the 'products' state */}
         {products.filter(product => {
           // Show all if no filter is selected
-          if (filter === 'all-products') return true;
+          if (filter === 'All Products') return true;
 
           // Match the collection name
-          return product.collection === filter;
+          return product.collectionTitle === filter;
         }).map((product) => (
           // Render each product item
           <FadeInImage key={product.name}>

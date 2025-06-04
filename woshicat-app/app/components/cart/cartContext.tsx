@@ -3,6 +3,7 @@
 // cartContext.tsx
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { displayCart } from '@/app/server_actions/action';
+import colors from '../colors';
 
 interface CartContextType {
   cartOpen: boolean;
@@ -15,6 +16,7 @@ interface CartContextType {
   setCartItemsLoading: React.Dispatch<React.SetStateAction<boolean>>;
   cartTotal: number;
   setCartTotal: React.Dispatch<React.SetStateAction<number>>;
+  colorList: Map<any, string>;
 }
 
 interface CartItems {
@@ -38,12 +40,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [cartItems, setCart] = useState<CartItems[]>([]);
   const [cartItemsLoading, setCartItemsLoading] = useState(false);
   const [cartTotal, setCartTotal] = useState<number>(0);
+  const colorList = colors;
   
   useEffect(() => {
     const fetchCartItems = async () => {
         setCartItemsLoading(true);
-        const items = await displayCart();
-        setCart(items);
+        //const items: CartItems[] = await displayCart();
+        //setCart(items);
         setCartItemsLoading(false);
         setCartUpdated(false); // Reset cartUpdated after fetching
     };
@@ -52,7 +55,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [cartUpdated]);
 
   return (
-    <CartContext.Provider value={{ cartOpen, setCartOpen, cartUpdated, setCartUpdated, cartItems, setCart, cartItemsLoading, setCartItemsLoading, cartTotal, setCartTotal }}>
+    <CartContext.Provider value={{ cartOpen, setCartOpen, cartUpdated, setCartUpdated, cartItems, setCart, cartItemsLoading, setCartItemsLoading, cartTotal, setCartTotal, colorList }}>
       {children}
     </CartContext.Provider>
   );

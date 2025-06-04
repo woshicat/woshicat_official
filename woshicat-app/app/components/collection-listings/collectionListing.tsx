@@ -36,20 +36,7 @@ const CollectionListing: React.FC<DisplayProps> = ({ addClass }) => {
             <section className={`w-full ${addClass}`} key={collection.handle}>
               <Square
               link={`/collections/${collection.handle}`}
-              collectionName={`${collection.handle
-                  .trim()
-                  .replace(/ {1,}/g, ' ')
-                  .toLowerCase()
-                  .split('-')
-                  .map((word: string) => {
-                    if (word !== 'and') {
-                      return word[0].toUpperCase() + word.slice(1)
-                    } else {
-                      return word
-                    }
-                    })
-                  .join(' ')
-                }`}
+              collectionName={`${collection.title}`}
               > 
                 <Image 
                   className="aspect-square object-cover absolute top-0 left-0 bottom-0 right-0" 
