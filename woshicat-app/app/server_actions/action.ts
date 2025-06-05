@@ -3,6 +3,14 @@
 // import Client from 'shopify-buy';
 import { createStorefrontApiClient as shopify } from '@shopify/storefront-api-client';
 import { cookies } from 'next/headers';
+import { 
+  productsQuery,
+  collectionNamesQuery,
+  collectionsInfoQuery,
+  collectionByHandle,
+  productByHandle,
+  createCartMutation
+} from './queries';
 
 const shopify_domain = process.env.SHOPIFY_STORE_DOMAIN;
 const shopify_token = process.env.SHOPIFY_TOKEN;
@@ -13,172 +21,6 @@ const client = shopify({
   apiVersion: '2025-01',
 });
 
-const productsQuery = `
-  query {
-    products(first: 20) {
-      edges {
-        node {
-          id
-          handle
-          title
-          totalInventory
-          collections(first: 5) {
-            edges {
-              node {
-                title
-                handle
-              }
-            }
-          }
-          priceRange {
-            maxVariantPrice {
-              amount
-            }
-          }
-          description
-          images(first: 10) {
-            pageInfo {
-              hasNextPage
-              hasPreviousPage
-            }
-            edges {
-              cursor
-              node {
-                originalSrc
-                altText
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-const collectionNamesQuery = `
-  query {
-    collections(first: 10) {
-      edges {
-        node {
-          id
-          handle
-          title
-        }
-      }
-    }
-  }
-`;
-const collectionsInfoQuery = `
-  query {
-    collections(first: 10) {
-      edges {
-        node {
-          id
-          handle
-          title
-          image {
-            url
-            altText
-          }
-        }
-      }
-    }
-  }
-`
-const collectionByHandle = (handle: string) => {
-  return (`
-    query {
-      collection(handle: "${handle}") {
-        id
-        handle
-        title
-        image {
-          url
-          altText
-        }
-        products(first: 20) {
-          edges {
-            node {
-              id
-              title
-              handle
-              totalInventory
-              priceRange {
-                maxVariantPrice {
-                  amount
-                }
-              }
-              images(first: 50) {
-                nodes {
-                  url
-                  altText
-                }
-              }
-              collections(first: 1) {
-                edges {
-                  node {
-                    handle
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  `)
-};
-
-const productByHandle = (handle: string) => {
-  return (
-    ` query {
-        product(handle: "${handle}") {
-          id
-          title
-          totalInventory
-          description
-          images(first:15) {
-            edges {
-              node {
-                url
-                altText
-              }
-            }
-          }
-          collections(first: 1) {
-            edges {
-              node {
-                title
-                handle
-              }
-            }
-          }
-          priceRange {
-            maxVariantPrice {
-              amount
-            }
-          }
-          variants(first: 10) {
-            edges {
-              node {
-                quantityAvailable
-                availableForSale
-                id
-                title
-                price {
-                  amount
-                }
-                selectedOptions {
-                  name
-                  value
-                }
-              }
-            }
-          }
-        }
-      }
-    `
-  )
-}
 
 async function getProducts(): Promise<any[]> {
   const { data, errors } = await client.request(productsQuery);
@@ -313,8 +155,40 @@ export async function getCollectionProductsHelper(handle: string) {
 async function getProductByHandle(handle: string): Promise<any> {
   const singleProductQuery: string = productByHandle(handle);
   const { data, errors } = await client.request(singleProductQuery);
-
   try {
+    if (data.product.tags.includes('no-variants')) {
+      const images = data.product.images.edges.map((image: any) => {
+        return {
+          url: image.node.url,
+          altText: image.node.altText
+        }
+      });
+      const price = Number(data.product.priceRange.maxVariantPrice.amount).toFixed(2);
+      const collection = {
+        title: data.product.collections.edges[0].node.title,
+        handle: data.product.collections.edges[0].node.handle
+      }
+
+      const variantOptions = {
+        id: data.product.id,
+        title: data.product.title,
+        quantity: data.product.totalInventory
+      };
+    
+      return {
+        id: data.product.id,
+        title: data.product.title,
+        quantity: data.product.totalInventory,
+        description: data.product.description,
+        collection: collection,
+        price: price,
+        variants: variantOptions,
+        images: images,
+        type: data.product.productType,
+        tags: data.product.tags
+      };
+    }
+
     const images = data.product.images.edges.map((image: any) => {
       return {
         url: image.node.url,
@@ -329,6 +203,7 @@ async function getProductByHandle(handle: string): Promise<any> {
 
     const variantOptions = data.product.variants.edges.map((option: any) => {
       return {
+        id: option.node.id,
         title: option.node.title,
         quantity: option.node.quantityAvailable,
         size: option.node.selectedOptions[0].value,
@@ -345,8 +220,11 @@ async function getProductByHandle(handle: string): Promise<any> {
       price: price,
       variants: variantOptions,
       images: images,
+      type: data.product.productType,
+      tags: data.product.tags
     };
   } catch(error) {
+    console.log(error);
     throw errors;
   };
 }
@@ -358,6 +236,10 @@ export async function getProductByHandleHelper(handle: string) {
 
 // Cart functions: //
 
+// async function createCart(itemID: string, quantity: number) {
+//   const cartMutation = await client.request('')
+//   const checkout = await 
+// }
 // async function createCheckout(variantID: string, quantityProduct: number) {
 //   const checkout = await client.checkout.create();
 //   const checkoutID = checkout.id;

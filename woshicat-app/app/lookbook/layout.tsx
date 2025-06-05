@@ -1,5 +1,5 @@
 'use client';
-import TransitionSlide from "@/app/components/transitionWipe";
+import TransitionSlide from "@/app/components/transitions-navigation/transitionWipe";
 
 export default function LookbookLayout({
     children,

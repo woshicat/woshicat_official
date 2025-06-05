@@ -94,14 +94,14 @@ const ProductCards = () => {
           return product.collectionTitle === filter;
         }).map((product) => (
           // Render each product item
-          <FadeInImage key={product.name}>
+          <FadeInImage key={product.id}>
           <div className={`relative text-center h-full`} 
-            key={product.name}
+            key={product.id}
           >
             <div className={`absolute top-0 right-0 p-2 m-1 text-white bg-red-800 pointer-events-none ${!product.available ? '' : 'hidden'}`}>Sold Out!</div>
             
             <div className={`bg-white flex justify-center overflow-hidden`}>
-              <Link className='w-full flex justify-center bg-white' href={`/collections/${product.collection.handle}/${product.handle}`} passHref>
+              <Link className='w-full flex justify-center bg-white' href={`/collections/${product.collection}/${product.handle}`} passHref>
               {/* Render product details */}
               <div className='relative aspect-square flex justify-center items-center'>
                 {/* Default product image */}

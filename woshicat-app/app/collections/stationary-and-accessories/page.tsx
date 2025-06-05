@@ -1,6 +1,6 @@
 'use client';
 
-import CollectionCards from "@/app/components/collection-cards";
+import CollectionCards from "@/app/components/ProductComps-Layouts/collection-cards";
 
 const MetroDaydreams = () => {
   
