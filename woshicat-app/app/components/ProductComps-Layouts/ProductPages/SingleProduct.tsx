@@ -1,12 +1,12 @@
 'use client';
 import React, { useEffect, useMemo, useState } from 'react';
-import { getProductByHandleHelper, addToCart  } from '@/app/server_actions/action';
+import { addToCart, getServerItemProps } from '@/app/action';
 import { Carousel } from "@material-tailwind/react";
-import ProductDescription from '../product-description';
+import ProductDescription from '../../product-description';
 import Image from 'next/image';
 import { useCart } from '../../cart/cartContext';
-import LoadingIcon from '../../transitions-navigation/loading';
-import Loader from '../../transitions-navigation/LoadingScreen';
+import LoadingIcon from '../loading';
+import Loader from '../LoadingScreen';
 import NotFound from '@/app/not-found';
 
 interface Handle {
@@ -14,18 +14,15 @@ interface Handle {
 }
 
 const SingleProductCard: React.FC<Handle> = ({ handle }) => {
-    const { setCartOpen, setCartUpdated, setCartItemsLoading, colorList } = useCart();
-    const [item, setItem] = useState<any>(null);
+    const { setCartOpen, setCartUpdated, setCartItemsLoading } = useCart();
+    const [item, setItem] = useState<any>([]);
     const [error, setError] = useState<any>(null);
     const [pageLoad, setPageLoading] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [quantity, setQuantity] = useState(1);
+
     const [selectedColor, setSelectedColor] = useState<string | null>(null);
     const [selectedSize, setSelectedSize] = useState<string | null>(null);
-    
-    const colors: Set<string> = new Set();
-    const sizes: Set<string> = new Set();
-    const variantAvailable: Map<string, number> = new Map();
+    const [quantity, setQuantity] = useState(1);
 
     const currFormat = new Intl.NumberFormat('default', {
         style: 'currency',
@@ -35,35 +32,29 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
     // Product fetching
     useEffect(() => {
         setPageLoading(true);
-        const fetchData = async (): Promise<void> => {
-            try { 
-                const productListing = await getProductByHandleHelper(handle);
-                setItem(productListing);
-                if (!productListing.tags.includes('no-variants')) {
-                    productListing.variants.map((variant: any) => {
-                        variantAvailable.set(variant.title, variant.quantity)
-                    });
-                }
-                
-            } catch (error) {
-                console.error('Something went wrong!', error);
+        const fetchData = async () => {
+        try {
+            const { item, error } = await getServerItemProps({ params: { handle } });
+            if (error) {
                 setError(error);
-            } finally {
-                setPageLoading(false);
+            } else {
+                setItem(item);
+                if (item?.color?.length === 1) {
+                    setSelectedColor(item.color[0]);
+                }
             }
+        } catch (error) {
+            console.error('Something went wrong!');
+            setError(error);
+        } finally {
+            setPageLoading(false);
+        }
         };
 
         fetchData();
-    }, []);
+    }, [handle]);
     
 // --------------------------------------------------------------------------------------------------------------------------
-
-    const checkColor = (color: string) => {
-        return colors.has(color)
-    }
-    const checkSize = (size: string) => {
-        return sizes.has(size);
-    }
     // Handle quantity selection
     const handleQuantitySelection = (e: { target: { value: string; }; }) => {
         setQuantity(parseInt(e.target.value) || 1);
@@ -77,7 +68,14 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
     const handleSizeSelection = (size: string) => {
         setSelectedSize(size)
     }
-    
+
+    const isSizeAvailable = (size: string) => {
+        if (!selectedColor) return false;
+        const variant = item.variants.find((variant: { title: string; }) => variant.title === `${size} / ${selectedColor}` || variant.title === `${selectedColor} / ${size}`);
+        // console.log(variant, size);
+        return variant ? variant.available : false;
+    }
+
     // Return selected variant to add to cart
     const selectVariantByID = useMemo(() => {
         
@@ -89,44 +87,19 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
 
         return selectedVariant ? selectedVariant.id : null;
 
-    },[selectedSize, selectedColor]);
+    },[selectedSize, selectedColor, item.variants]);
 
-    function selectAccessoryID(): string {
-        return item.variants.id;
-    }
 // --------------------------------------------------------------------------------------------------------------------------
-
-    const hasNoVariants = () => {
-        const noVariants: boolean = item.tags.includes('no-variants');
-        return noVariants;
-    }
-
-    const hasNoSizeOptions = () => {
-        const noSizings: boolean = item.tags.includes('no-sizings');
-        return noSizings;
-    }
 
     const addItemToCart = async () => {
         setIsLoading(true);
         setCartItemsLoading(true);
-        if (hasNoVariants()) {
-            const selectedItem = selectAccessoryID();
-            //await addToCart(selectedItem, quantity);
-            console.log(selectedItem)
-            setCartUpdated(true);
-            setCartOpen(true);
-            setIsLoading(false);
-            setCartItemsLoading(false);
-        } else {
-            const selectedItem = await selectVariantByID;
-            //await addToCart(selectedItem, quantity);
-            console.log(selectedItem)
-            setCartUpdated(true);
-            setCartOpen(true);
-            setIsLoading(false);
-            setCartItemsLoading(false);
-        }
-        
+        const selectedVariant = selectVariantByID;
+        await addToCart(selectedVariant, quantity);
+        setCartUpdated(true);
+        setCartOpen(true);
+        setIsLoading(false);
+        setCartItemsLoading(false);
     }
 // --------------------------------------------------------------------------------------------------------------------------
     if (pageLoad) {
@@ -142,22 +115,23 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
         return <NotFound />;
     }
 
-    if (!item || !item.images) {
-        return <div className='flex justify-center items-center h-[100vh]'></div>;
+    if (!item || !item.image) {
+        return <div className='flex justify-center items-center p-8 h-[100vh]'></div>;
     }
 
 // --------------------------------------------------------------------------------------------------------------------------
 
 // --------------------------------------------------------------------------------------------------------------------------
+
     return (
         <>
-        <div className={`relative flex justify-center items-center h-[50vh] w-full bg-stone-200 mb-8 fade-in ${!pageLoad ? 'show' : ''}`}>
+        <div className={`relative flex justify-center items-center h-[50vh] md:h-[80vh] w-full bg-stone-200 mb-8 fade-in ${!pageLoad ? 'show' : ''}`}>
             {/* Insert hero image for each product. Upload directly as part of code base in Vercel i.e., /[handle] */}
             <div className='absolute object-cover w-screen h-full bg-black/25 z-[100] flex items-center justify-center'>
-                <h1 className='text-[#FAF9F6] text-7xl'>{item.title}</h1>
+                <h1 className='text-[#FAF9F6] text-7xl'>{item.name}</h1>
             </div>
             <Image 
-                src={item.images[2] ? item.images[2].url : item.images[0].url}
+                src={item.image[2] ? item.image[2].url : item.image[0].url}
                 alt={`Image of the ${handle}`}
                 fill={true}
                 priority
@@ -165,10 +139,10 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
             />
         </div>
         <div className='h-full w-full text-lg p-5 lg:w-4/5 mx-auto flex items-start' key={item.id}>
-            <div className='flex justify-center items-start grid md:grid-cols-5 gap-8'>
+            <div className='flex justify-center items-start grid md:grid-cols-2 gap-8'>
                 {/* Apparel Images */}
-                {item.images.length > 0 && (
-                    <div className='relative md:col-span-3 bg-white rounded-md flex justify-center'>
+                {item.image.length > 0 && (
+                    <div className='relative md:col-span-1 bg-white rounded-md'>
                         {/* Render product details */}
                         {/* Add a carousel for images inside current div */}
                         <Carousel
@@ -190,10 +164,10 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                   <Image src={'/icons/caret-right-solid.svg'} alt={'right arrow'} width={8} height={1}/>
                                 </button>
                             )}
-                            className="flex w-full items-center overflow-hidden aspect-square"
+                            className="flex items-center overflow-hidden aspect-square"
                             placeholder={undefined}
                             navigation={({ setActiveIndex, activeIndex, length }) => (
-                                <div className="absolute bottom-4 left-2/4 z-50 flex -translate-x-2/4 gap-2 max-xl:hidden">
+                                <div className="absolute bottom-4 left-2/4 z-50 flex -translate-x-2/4 gap-2 max-sm:hidden">
                                     {new Array(length).fill("").map((_, i) => (
                                         <span
                                             key={i}
@@ -202,8 +176,8 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                         >
                                             <Image
                                                     key={i}
-                                                    src={item.images[i].url}
-                                                    alt={item.images[i].altText || ''}
+                                                    src={item.image[i].url}
+                                                    alt={item.image[i].altText}
                                                     className={`aspect-square object-cover`}
                                                     width={100} height={1}
                                                 />
@@ -211,7 +185,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                     ))}
                                 </div>
                             )} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} >
-                            {item.images.map((image: {url: string, altText: string}, index: number) => (
+                            {item.image.map((image: {url: string, altText: string}, index: number) => (
                                 <img
                                     key={index}
                                     src={image.url}
@@ -225,81 +199,67 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                     
                 )}
                     
-                <div className='md:col-span-2 h-full w-full flex flex-col justify-center relative gap-4'>
+                <div className='lg:col-span-1 h-full w-full'>
                     <div className='w-full'>
-                        <h3 className="text-3xl font-bold text-black">{item.title}</h3>
-                        <p className={`my-3 text-xl text-stone-900 ${Number(item.price) > 0 ? '':'hidden'}`}>{currFormat.format(Number(item.price))}</p>
-                        <p className={`my-3 text-xl text-stone-900 ${Number(item.price) <= 0.00 ? '':'hidden'}`}>{`A Gift from Yoyo! a.k.a it's Free!`}</p>
+                        <h3 className="text-4xl font-bold text-black">{item.name}</h3>
+                        <p className="my-8 text-lg font-medium text-stone-900">{currFormat.format(Number(item.price))}</p>
                     </div>
                 
                     {/* Apparel Colors */}
-                    {item.variants?.length > 0 && !hasNoVariants() && (
+                    {item.color?.length > 0 && (
                         <>
-                            <div className={`flex items-center text-lg gap-2`}>
-                                {`Color: `}
-                                <p className={`${!selectedColor ? 'hidden':''}`}>{selectedColor}</p>
-                            </div>
+                            <div className='my-2 flex items-center text-xl'>Color</div>
                             <div className='flex items-center'>
-                            {item.variants.map((variant: any, index: number) => {
-                                if (!checkColor(variant.color)) {
-                                    colors.add(variant.color);
-                                    const color: any = colorList.get(variant.color);
-                                    return (
-                                        <button
-                                            key={index}
-                                            style={{ backgroundColor: color }}
-                                            className={`bg-[${color}] rounded-full border-2 me-2 p-2 w-10 h-10 text-sm font-semibold text-black shadow-sm hover:bg-stone-300 transition duration-300 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${
-                                                selectedColor === variant?.color ? 'border-stone-700' : 'border-stone-300'
-                                            }`}
-                                            onClick={
-                                                () => {
-                                                    handleColorSelection(variant.color)
-                                                    }
-                                            }
-                                        >  
-                                        </button>
-                                    );
+                            {item.color.map((color: string, index: number) => {
+                                let colorAdjust: string;
+                                if (color === 'Off-white') {
+                                    colorAdjust = '#FAF9F6'
+                                } else {
+                                    colorAdjust = color;
                                 }
-                                })}
+
+                                return (
+                                <button
+                                    key={index}
+                                    style={{ backgroundColor: colorAdjust }}
+                                    className={`rounded-full border-2 me-2 p-2 w-10 h-10 text-sm font-semibold text-black shadow-sm hover:bg-stone-300 transition duration-300 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${
+                                        selectedColor === color ? 'border-stone-700' : 'border-stone-300'
+                                    }`}
+                                    onClick={() => handleColorSelection(color)}
+                                >
+                                    
+                                </button>
+                            )})}
                             </div>
                         </>
                     )}
                 
-                    {item.variants?.length > 0 && !hasNoVariants() && (
+                    {item.size?.length > 0 && (
                         <>
-                            <div className={`flex items-center text-lg gap-2`}>
-                                {`Size: `}
-                                <p className={`${!selectedSize ? 'hidden':''}`}>{selectedSize}</p>
-                            </div>
-                            <div className='flex items-center'>
-                                {item.variants.map((variant: any, i: number) => {
-                                    const sizing: string = variant.size;
-                                    if (!checkSize(sizing)) {
-                                        sizes.add(sizing)
-                                        return (
-                                            <button
-                                                key={i}
-                                                className={`rounded-full border-2 border-stone-300 me-1 p-2 w-10 h-10 text-sm font-semibold shadow-sm 
-                                                ${
-                                                    variant.quantity === 0 ? 'bg-gray-400 text-gray-600 cursor-not-allowed' : 'bg-stone-200 hover:bg-stone-500 transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600'
-                                                } ${
-                                                    selectedSize === sizing ? 'bg-stone-500 text-white' : ''
-                                                }`
-                                                }
-                                                disabled={!(variant.quantity > 0)}
-                                                onClick={() => handleSizeSelection(sizing)}
-                                            >
-                                                {sizing}
-                                            </button>
-                                        )
-                                    }
-                                    }
-                                )
-                                }
+                            <div className='mt-4 my-2 flex items-center text-xl'>Size</div>
+                            {/* Apparel Sizing: SM, MD, LG, XL */}
+                            <div className='my-4 flex items-center'>
+                                {item.size.map((sizing: string, index: number) => (
+                                    <button
+                                        key={index}
+                                        className={`rounded-full border-2 border-stone-300 me-1 p-2 w-10 h-10 text-sm font-semibold shadow-sm 
+                                        ${
+                                            !isSizeAvailable(sizing) ? 'bg-gray-400 text-gray-600 cursor-not-allowed' : 'bg-stone-200 hover:bg-stone-500 transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600'
+                                        } ${
+                                            selectedSize === sizing ? 'bg-stone-500 text-white' : ''
+                                        }`
+                                        }
+                                        disabled={!isSizeAvailable(sizing)}
+                                        onClick={() => handleSizeSelection(sizing)}
+                                    >
+                                        {sizing}
+                                    </button>
+                                ))}
                             </div>
                         </>
                     )}
-                    <div className='w-full flex gap-2 mt-10'>
+                    <div className='flex gap-2'>
+                        {/* Quantity Selector Dropdown */}
                         <div className="mt-4 flex items-center">
                             <select
                             id="quantity"
@@ -308,6 +268,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                             onChange={handleQuantitySelection}
                             className="w-16 h-full border border-gray-300 rounded-sm p-1 text-center"
                             >
+                            {/* Dropdown options for quantities */}
                             {[...Array(5)].map((_, i) => (
                                 <option key={i + 1} value={i + 1}>
                                 {i + 1}
@@ -315,45 +276,28 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                             ))}
                             </select>
                         </div>
-                        {!hasNoVariants() && (
-                            <button
-                                className={`rounded-sm flex items-center justify-center grid grid-cols-6 w-3/5 mt-4 p-2 text-md font-semibold text-white shadow-sm bg-stone-400 transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${selectedColor && selectedSize ? 'opacity-100 hover:bg-stone-500' : 'opacity-50 pointer-events-none'}`}
-                                disabled={
-                                    item.variants && item.variants.length === 0 
-                                    ? (!selectedSize || !selectedColor) 
-                                    : !selectedSize || !selectedColor
-                                }
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    addItemToCart();
-                                }}
-                                >
-                                <div className='col-span-6 flex justify-center items-center min-h-full'>
-                                    {isLoading ? <LoadingIcon/> : 'Add to Cart'}
-                                </div>
-                            </button>
-                        )}
-                        {hasNoVariants() && (
-                            <button
-                                className={`rounded-sm flex items-center justify-center grid grid-cols-6 bg-stone-400 w-3/5 mt-4 p-2 text-md font-semibold text-white shadow-sm hover:bg-stone-500 transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${quantity === 0 || item.quantity <= 0 ? 'opacity-50 pointer-events-none':'opacity-100'}`}
-                                disabled={
-                                    item.quantity < quantity
-                                }
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    addItemToCart();
-                                }}
-                                >
-                                <div className='col-span-6 flex justify-center items-center min-h-full'>
-                                    {isLoading ? <LoadingIcon/> : 'Add to Cart'}
-                                </div>
-                            </button>
-                        )}
+                        <button
+                            className="rounded-sm flex items-center justify-center grid grid-cols-6 bg-stone-400 w-3/5 mt-4 p-2 text-md font-semibold text-white shadow-sm hover:bg-stone-500 transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600"
+                            disabled={
+                                item.variants && item.variants.length === 0 
+                                ? (!selectedSize || !selectedColor) 
+                                : !selectedSize || !selectedColor
+                            }
+                            onClick={(e) => {
+                                e.preventDefault();
+                                addItemToCart();
+                            }}
+                            >
+                            <div className='col-span-6 flex justify-center items-center min-h-full'>
+                                {isLoading ? <LoadingIcon/> : 'Add to Cart'}
+                            </div>
+                        </button>
                     </div>
-                </div>
-                {/* Product Description: Need to make components for product description and add to cart button */}
-                <div className='w-full md:col-span-4 my-8 flex flex-col items-start text-lg gap-4'>
-                    <ProductDescription description={item.description}/>
+                    {/* Product Description: Need to make components for product description and add to cart button */}
+                    <div className='my-8 flex flex-col items-start text-lg gap-4'>
+                        <ProductDescription description={item.description}/>
+                    </div>
+                    
                 </div>
             </div>
         </div>

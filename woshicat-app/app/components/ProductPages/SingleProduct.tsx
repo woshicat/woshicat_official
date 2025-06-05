@@ -2,9 +2,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { addToCart, getServerItemProps } from '@/app/action';
 import { Carousel } from "@material-tailwind/react";
-import ProductDescription from '../product-description';
+import ProductDescription from '../../product-description';
 import Image from 'next/image';
-import { useCart } from '../cart/cartContext';
+import { useCart } from '../../cart/cartContext';
 import LoadingIcon from '../loading';
 import Loader from '../LoadingScreen';
 import NotFound from '@/app/not-found';
