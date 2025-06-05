@@ -3,7 +3,6 @@
 import React from 'react';
 import { usePathname } from 'next/navigation';
 import SingleProductCard from '@/app/components/ProductComps-Layouts/ProductPages/SingleProduct';
-import AccessoryCard from '@/app/components/ProductComps-Layouts/ProductPages/AccessoryPage';
 import TransitionSlide from '@/app/components/transitions-navigation/transitionWipe';
 
 const ProductDetailPage = () => {

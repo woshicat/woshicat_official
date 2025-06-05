@@ -2,7 +2,7 @@
 
 import CollectionCards from "@/app/components/ProductComps-Layouts/collection-cards";
 
-const MetroDaydreams = () => {
+const Stationary = () => {
   
   return (
     <>
@@ -20,4 +20,4 @@ const MetroDaydreams = () => {
   );
 }
 
-export default MetroDaydreams;
+export default Stationary;
