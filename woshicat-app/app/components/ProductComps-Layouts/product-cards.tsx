@@ -1,7 +1,7 @@
 'use client'
 // ProductCards.tsx
 import React, { useEffect, useState } from 'react';
-import { getCollectionNamesHelper, getServerProductsProps } from '../../server_actions/action';
+import { getCollectionNamesHelper, getAllProductsHelper } from '../../server_actions/action';
 import Link from 'next/link';
 import FadeInImage from '../animationComps/FadeInImages';
 import Image from 'next/image';
@@ -27,7 +27,7 @@ const ProductCards = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const products = await getServerProductsProps();  
+        const products = await getAllProductsHelper();  
         const collections = await getCollectionNamesHelper();
         const validProducts = products.filter((product: { collection: string | undefined; }) => {
           return product.collection !== undefined;

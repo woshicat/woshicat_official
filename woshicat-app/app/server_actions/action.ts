@@ -61,7 +61,7 @@ async function getProducts(): Promise<any[]> {
   }
 };
 
-export async function getServerProductsProps() {
+export async function getAllProductsHelper() {
   const products = await getProducts();
   return products;
 }
