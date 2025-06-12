@@ -9,7 +9,8 @@ import {
   collectionsInfoQuery,
   collectionByHandle,
   productByHandle,
-  createCartMutation
+  createCartMutation,
+  validateCartQuery
 } from './queries';
 
 const shopify_domain = process.env.SHOPIFY_STORE_DOMAIN;
@@ -236,24 +237,69 @@ export async function getProductByHandleHelper(handle: string) {
 
 // Cart functions: //
 
-// async function createCart(itemID: string, quantity: number) {
-//   const cartMutation = await client.request('')
-//   const checkout = await 
-// }
-// async function createCheckout(variantID: string, quantityProduct: number) {
-//   const checkout = await client.checkout.create();
-//   const checkoutID = checkout.id;
-//   await client.checkout.addLineItems(checkoutID, [{variantId: variantID, quantity: quantityProduct}]);
-//   (await cookies()).set('checkoutID', checkoutID);
-//   console.log("checkout created and cookie set");
-// }
+// Function to validate if the checkout session is still active
+async function validateCart(): Promise<boolean> {
+  const cartID = (await cookies()).has('cartID');
+  if (cartID) {
+    const validId = (await cookies()).get('cartID')!;
+    const cartValidation: string = validateCartQuery(validId.value);
+    const { data, errors } = await client.request(cartValidation);
+    // Check if the checkout session is completed or invalid
+    try {
+      const cart = data.cart.id;
+      if (cart === null) {
+        (await cookies()).delete('cartID');
+        return false; // Cart ID does not exist or customer checkout complete on our shopify store
+      }
+      const urlCheck = (await cookies()).has('checkoutUrl');
+      if (urlCheck) {
+        (await cookies()).delete('checkoutUrl');
+      }
+    } catch (error) {
+      throw errors;
+    }
+    return true;
+  }
+  return false // Cart ID does not exist as a cookie
+  
+};
 
-// // Function to validate if the checkout session is still active
-// async function validateCheckout(checkoutID: string) {
-//   const shopifyCheckout = await client.checkout.fetch(checkoutID);
-//   // Check if the checkout session is completed or invalid
-//   return shopifyCheckout && !shopifyCheckout.completedAt;
-// }
+async function createCart(itemID: string, quantity: number) {
+  const cartMutation: string = createCartMutation(itemID, quantity);
+  const { data, errors } = await client.request(cartMutation);
+  try {
+    const cartID = data.cartCreate.cart.id;
+    const checkoutUrl = data.createCart.cart.checkoutUrl;
+    (await cookies()).set('cartID', cartID); // set cookie to store cart ID
+    (await cookies()).set('checkoutUrl', checkoutUrl);
+    console.log('cart created and id set. checkout url set.');
+    // return line item to store in local storage?
+    const lineItems = [
+      {
+        quantity: quantity,
+        merchandiseId: itemID,
+        image: data.cartCreate.cart.lines.edges.node.merchandise.product.images.edges[0].node.url || '',
+        imgAltText: data.cartCreate.cart.lines.edges.node.merchandise.product.images.edges[0].node.altText || 'Yoyo forgot what this was supposed to say...',
+        price: data.cartCreate.cart.lines.edges.node.merchandise.price.amount,
+        quantityAvailable: data.cartCreate.cart.lines.edges.node.merchandise.quantityAvailable,
+        collection: data.cartCreate.cart.lines.edges.node.merchandise.product.collections.edges.node.handle
+      }
+    ];
+
+    return JSON.stringify(lineItems);
+  } catch (error) {
+    console.log(errors);
+    throw errors;
+  }
+}
+
+async function addToCart(variantID: string, quantityAdd: number) {
+  const itemToAdd = {
+    quantity: quantityAdd,
+    merchandiseId: variantID,
+  }
+
+}
 
 // // Updating cart function. Gets checkout ID from cookie that's set in createCheckout
 // export async function addToCart(productVariantID: string, quantity: number) {

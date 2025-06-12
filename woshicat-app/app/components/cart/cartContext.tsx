@@ -2,7 +2,7 @@
 
 // cartContext.tsx
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { displayCart } from '@/app/server_actions/action';
+//import { displayCart } from '@/app/server_actions/action';
 import colors from '../colors';
 
 interface CartContextType {
@@ -20,11 +20,9 @@ interface CartContextType {
 }
 
 interface CartItems {
-  title: any;
-  cartItemID: any;
-  variantID: any;
-  size: any;
-  color: any;
+  title: string;
+  cartLineID: string;
+  variantID: string;
   variantTitle: any;
   quantity: any;
   price: string;
@@ -38,6 +36,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [cartOpen, setCartOpen] = useState(false);
   const [cartUpdated, setCartUpdated] = useState(false);
   const [cartItems, setCart] = useState<CartItems[]>([]);
+  //const [linesAdd, setLinesAdd] = useState<CartItems[]>([]);
   const [cartItemsLoading, setCartItemsLoading] = useState(false);
   const [cartTotal, setCartTotal] = useState<number>(0);
   const colorList = colors;

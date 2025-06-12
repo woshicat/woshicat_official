@@ -9,7 +9,7 @@ import Link from "next/link";
 
 
 const Cart: React.FC = () => {
-    const { cartOpen, setCartOpen, setCartUpdated, cartItemsLoading, setCartItemsLoading, cartItems, cartTotal, setCartTotal } = useCart();
+    const { cartOpen, setCartOpen, cartItemsLoading, cartItems, cartTotal, setCartTotal } = useCart();
     const cartContainerRef = useRef<HTMLDivElement>(null);
 
     const currFormat = new Intl.NumberFormat('default', {

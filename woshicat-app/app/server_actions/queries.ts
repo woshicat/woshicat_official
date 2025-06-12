@@ -69,7 +69,7 @@ export const collectionsInfoQuery = `
       }
     }
   }
-`
+`;
 export const collectionByHandle = (handle: string) => {
   return (`
     query {
@@ -165,9 +165,80 @@ export const productByHandle = (handle: string) => {
       }
     `
   )
-}
-
+};
 // Cart and Checkout Mutations/Queries
-export const createCartMutation = (productID: string) => {
-
+export const createCartMutation = (productID: string, quantity: number) => {
+  return (
+    `
+      mutation {
+        cartCreate(
+          input: {
+            lines: [
+              {
+                quantity: ${quantity}
+                merchandiseId: "${productID}"
+              }
+            ]
+          }
+        ) {
+          cart {
+            id
+            createdAt
+            updatedAt
+            checkoutUrl
+            lines(first:20) {
+              edges {
+                node {
+                  id
+                  merchandise {
+                    ... on ProductVariant {
+                      id
+                      title
+                      quantityAvailable
+                      price {
+                        amount
+                        currencyCode
+                      }
+                      product {
+                        collections(first:1) {
+                          edges {
+                            node {
+                              handle
+                            }
+                          }
+                        }  
+                        images(first:1) {
+                          edges {
+                            node {
+                              url
+                              altText
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    `
+  )
+}
+export const validateCartQuery = (cartID: string) => {
+  return (
+    `
+      {
+        cart(
+          id: "${cartID}"
+        ) {
+          id
+          createdAt
+          updatedAt
+        }
+      }
+    `
+  )
 }
