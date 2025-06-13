@@ -10,12 +10,13 @@ interface PopupProps {
     imgAlt?: string,
     video?: string,
     promoDesc?: string,
+    promoDescLine2?: string,
     code?: string,
     extra?: string,
     on: boolean,
 }
 
-const Popup: React.FC<PopupProps> = ({ PromoLink, imgSrc, video, imgAlt, promoDesc, code, extra, on }) => {
+const Popup: React.FC<PopupProps> = ({ PromoLink, imgSrc, video, imgAlt, promoDesc, promoDescLine2, code, extra, on }) => {
     const [popup, setPopup] = useState<boolean>(false);
 
     const closeConfirmation = () => {
@@ -29,7 +30,7 @@ const Popup: React.FC<PopupProps> = ({ PromoLink, imgSrc, video, imgAlt, promoDe
             if (storedValue !== 'visited' && on) {
                 setPopup(true);
               }
-        }, 3000)
+        }, 2000)
         
     }, []);
 
@@ -83,7 +84,13 @@ const Popup: React.FC<PopupProps> = ({ PromoLink, imgSrc, video, imgAlt, promoDe
                         className="text-white text-xl xl:text-3xl z-[2006] text-center w-full p-2 flex flex-col justify-center items-center"
                         onClick={closeConfirmation}
                     >
-                        <p className='text-xl lg:text-3xl transition-all duration-250 mb-8'>{promoDesc}</p>
+                        <p className='text-xl lg:text-3xl transition-all duration-250 mb-8'>
+                            {promoDesc}
+                        </p>
+                        <p className='text-base lg:text-lg transition-all duration-250 mb-8'>
+                            {promoDescLine2}
+                        </p>
+
                         {extra && 
                             (<Image
                                 src={extra}
