@@ -3,7 +3,7 @@
 import { FinalCheckout } from "@/app/server_actions/action";
 import { useCart } from './cartContext';
 import QuantityAdjuster from "./cartItemModify";
-import React, { useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 
@@ -93,9 +93,11 @@ const Cart: React.FC = () => {
                     {cartItems.length > 0 ? (
                     <div className="cart-items gap-2 overflow-none">
                         {cartItems.map((item: any) => {
-                            
+                            if (item.quantityAvailable <= 0) {
+                                setAllItemsAvailable(false);
+                            }
                             return (
-                            <div key={item.cartItemID} className="relative cart-item p-4 hover:bg-stone-200 transition duration-300 flex items-center">
+                            <div key={item.cartItemID} className={`relative cart-item p-4 hover:bg-stone-200 transition duration-300 flex items-center ${item.quantity <= 0 ? 'opacity-70 pointer-events-none' : ''}`}>
                                 
                                 <Link href={`https://woshicat.com/collections/${item.collection}/${item.handle}`} className="">
                                     <img
@@ -105,10 +107,9 @@ const Cart: React.FC = () => {
                                     />
                                 </Link>
                                 <div>
-                                <h3 className="text-md font-thin mb-2">{item.title}</h3>
-                                {item.size && item.size !== 'Default Title' && item.color && item.color !== 'N/A' && (
-                                    <p className="text-sm font-thin">{item.size} \ {item.color}</p>
-                                )}
+                                <h3 className="text-md font-thin mb-2">
+                                    {item.variants.title !== "Default Title" && (<>{item.variants.title}</>)}
+                                </h3>
                                 {/* Quantity adjuster component */}
                                 <QuantityAdjuster
                                     lineItemID={item.cartItemID}
@@ -132,7 +133,7 @@ const Cart: React.FC = () => {
                     
                     {/* Centered Checkout Button */}
                     <div className="w-full sticky bottom-8 flex flex-col items-center justify-end p-4 mt-8 gap-4">
-                        <button onClick={checkout} disabled={cartItems.length <= 0} className={`px-4 py-2 text-white font-thin rounded-md w-3/4 mx-auto ${cartItems.length <= 0 ? 'bg-black/10' : 'bg-black/60 hover:bg-black transition duration-200'}`}>Checkout</button>
+                        <button onClick={checkout} disabled={cartItems.length <= 0} className={`px-4 py-2 text-white font-thin rounded-md w-3/4 mx-auto ${cartItems.length <= 0 || !allItemsAvailable ? 'bg-black/10' : 'bg-black/60 hover:bg-black transition duration-200'}`}>Checkout</button>
                         
                     </div>
                     <div className="flex sticky w-full justify-end bottom-0">

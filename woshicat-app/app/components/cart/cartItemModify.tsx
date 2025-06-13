@@ -86,6 +86,7 @@ const QuantityAdjuster: React.FC<QuantityAdjusterProps> = ({ lineItemID, initial
       }
       setCartUpdated(true);
       setItemQuantLoad(false);
+      
     } catch (error) {
       console.error('Error decrementing quantity or removing item:', error);
     }

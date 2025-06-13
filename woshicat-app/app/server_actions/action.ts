@@ -264,39 +264,47 @@ async function validateCart(): Promise<boolean> {
   
 };
 
-async function createCart(itemID: string, quantity: number) {
+async function createCart(itemID: string, quantity: number): Promise<void> {
   const cartMutation: string = createCartMutation(itemID, quantity);
   const { data, errors } = await client.request(cartMutation);
   try {
     const cartID = data.cartCreate.cart.id;
     const checkoutUrl = data.createCart.cart.checkoutUrl;
     (await cookies()).set('cartID', cartID); // set cookie to store cart ID
-    (await cookies()).set('checkoutUrl', checkoutUrl);
+    (await cookies()).set('checkoutUrl', checkoutUrl); // set checkoutUrl from Shopify
     console.log('cart created and id set. checkout url set.');
-    // return line item to store in local storage?
-    const lineItems = [
-      {
-        quantity: quantity,
-        merchandiseId: itemID,
-        image: data.cartCreate.cart.lines.edges.node.merchandise.product.images.edges[0].node.url || '',
-        imgAltText: data.cartCreate.cart.lines.edges.node.merchandise.product.images.edges[0].node.altText || 'Yoyo forgot what this was supposed to say...',
-        price: data.cartCreate.cart.lines.edges.node.merchandise.price.amount,
-        quantityAvailable: data.cartCreate.cart.lines.edges.node.merchandise.quantityAvailable,
-        collection: data.cartCreate.cart.lines.edges.node.merchandise.product.collections.edges.node.handle
-      }
-    ];
+    // const lineItems = [
+    //   {
+    //     quantity: quantity,
+    //     merchandiseId: itemID,
+    //     image: data.cartCreate.cart.lines.edges.node.merchandise.product.images.edges[0].node.url || '',
+    //     imgAltText: data.cartCreate.cart.lines.edges.node.merchandise.product.images.edges[0].node.altText || 'Yoyo forgot what this was supposed to say...',
+    //     price: data.cartCreate.cart.lines.edges.node.merchandise.price.amount,
+    //     quantityAvailable: data.cartCreate.cart.lines.edges.node.merchandise.quantityAvailable,
+    //     collection: data.cartCreate.cart.lines.edges.node.merchandise.product.collections.edges.node.handle
+    //   }
+    // ];
 
-    return JSON.stringify(lineItems);
+    // return JSON.stringify(lineItems);
   } catch (error) {
-    console.log(errors);
+    console.log('There was an error creating the cart', errors);
     throw errors;
   }
 }
 
-async function addToCart(variantID: string, quantityAdd: number) {
+async function addToCart(
+  variantID: string, 
+  quantityAdd: number, 
+  imageUrl: string,
+  collection: string,
+  handle: string
+  ) {
   const itemToAdd = {
     quantity: quantityAdd,
     merchandiseId: variantID,
+    image: imageUrl,
+    collection: collection,
+    handle: handle
   }
 
 }

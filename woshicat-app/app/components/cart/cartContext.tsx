@@ -17,6 +17,8 @@ interface CartContextType {
   cartTotal: number;
   setCartTotal: React.Dispatch<React.SetStateAction<number>>;
   colorList: Map<any, string>;
+  // setAllItemsAvailable could be a count of how many unavailable items there are.
+  // allItemsAvailable = count of unavailable items in cart
 }
 
 interface CartItems {
@@ -28,6 +30,7 @@ interface CartItems {
   price: string;
   currency: any;
   image: any;
+  totalInventory: number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);

@@ -1,38 +1,13 @@
 'use client';
 import { usePathname } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useState, useEffect } from "react";
 import clsx from "clsx";
 import Link from "next/link";
+import { getCollectionNamesHelper } from "@/app/server_actions/action";
 
 interface NavLinkProps {
   closeMenu: () => void;
 }
-
-const links = [
-  { name: 'Home', href: '/' },
-  { 
-    name: 'Shop Collections', 
-    href: '/collections', 
-    subLinks: [
-      // { name: 'Ego Diffraction', href: '/collections/ego-diffraction'},
-      { name: 'Metro Daydreams', href: '/collections/metro-daydreams'},
-      { name: 'Lunar New Year', href: '/collections/lunar-new-year'},
-      { name: 'Stationary and Accessories', href: '/collections/stationary-and-accessories'},
-      { name: 'Shop All', href: '/collections'}
-    ]
-  },
-  { name: 'Lookbook', 
-    href: '/lookbook',
-  },
-  { 
-    name: 'About', 
-    href: '/about',
-    subLinks: [
-      { name: 'FAQ', href: '/about/faq'},
-    ]
-  },
-  { name: "Yoyo & Friends", href: '/yoyo-friends' },
-];
 
 
 interface NavLinkProps {
@@ -49,6 +24,7 @@ const NavLinks: React.FC<NavLinkProps> = ({ closeMenu }) => {
   const parentPath = removeAfterFirstSlash(pathname);
 
   const [dropdownOpen, setDropdownOpen] = useState<string | null>(null);
+  const [collections, setCollections] = useState<{ name: string; href: string; }[]>([]);
 
   const handleMouseEnter = (name: string) => {
     setDropdownOpen(name);
@@ -57,6 +33,44 @@ const NavLinks: React.FC<NavLinkProps> = ({ closeMenu }) => {
   const handleMouseLeave = () => {
     setDropdownOpen(null);
   };
+
+  useEffect(() => {
+    const getCollectionLinks = async () => {
+      const collectionNames = await getCollectionNamesHelper();
+      const collections = collectionNames.map((info: any) => {
+        return {
+          name: info.title,
+          href: `/collections/${info.handle}`
+        }
+      })
+      // collections.push({
+      //   name: 'Shop All',
+      //   href: '/collections'
+      // })
+      setCollections(collections);
+    }
+    getCollectionLinks();
+  }, [])
+
+  const links = [
+    { name: 'Home', href: '/' },
+    { 
+      name: 'Shop Collections', 
+      href: '/collections', 
+      subLinks: collections
+    },
+    { name: 'Lookbook', 
+      href: '/lookbook',
+    },
+    { 
+      name: 'About', 
+      href: '/about',
+      subLinks: [
+        { name: 'FAQ', href: '/about/faq' },
+      ]
+    },
+    { name: "Yoyo & Friends", href: '/yoyo-friends' },
+  ];
 
   return (
     <Suspense fallback={<div className="flex justify-self-center self-center h-[100vh]">Loading...</div>}>
