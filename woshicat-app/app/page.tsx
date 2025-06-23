@@ -120,20 +120,20 @@ const Home = () => {
         </div>  
       </div>
 
-      {/* <Popup 
-        PromoLink="https://www.tokyonightfest.com/" 
+      <Popup 
+        PromoLink="url" 
         imgSrc="" 
-        video="/logo/tokyox2025/VERTICAL LAST 123.mp4"
-        imgAlt="Tokyo X Promotion Video Showcase." 
+        video="video src"
+        imgAlt="add alt text" 
         promoDesc={
           `
-          Catch us at Tokyo X on June 14-15!!
-          
+          promo description
           `} 
-        code="@NRG Center - Houston, TX"
-        extra="/logo/tokyox2025/Logo 2025.png"
+        promoDescLine2=""
+        code=""
+        extra="extra logo or image"
         on={false}
-      /> */}
+      />
     </main>
     </>
   );

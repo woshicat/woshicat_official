@@ -16,6 +16,8 @@ interface CartContextType {
   setCartItemsLoading: React.Dispatch<React.SetStateAction<boolean>>;
   cartTotal: number;
   setCartTotal: React.Dispatch<React.SetStateAction<number>>;
+  progress: number;
+  setProgress: React.Dispatch<React.SetStateAction<number>>;
   colorList: Map<any, string>;
   // setAllItemsAvailable could be a count of how many unavailable items there are.
   // allItemsAvailable = count of unavailable items in cart
@@ -42,6 +44,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   //const [linesAdd, setLinesAdd] = useState<CartItems[]>([]);
   const [cartItemsLoading, setCartItemsLoading] = useState(false);
   const [cartTotal, setCartTotal] = useState<number>(0);
+  const [progress, setProgress] = useState<number>(0);
   const colorList = colors;
   
   useEffect(() => {
@@ -57,7 +60,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [cartUpdated]);
 
   return (
-    <CartContext.Provider value={{ cartOpen, setCartOpen, cartUpdated, setCartUpdated, cartItems, setCart, cartItemsLoading, setCartItemsLoading, cartTotal, setCartTotal, colorList }}>
+    <CartContext.Provider value={{ cartOpen, setCartOpen, cartUpdated, setCartUpdated, cartItems, setCart, cartItemsLoading, setCartItemsLoading, cartTotal, setCartTotal, progress, setProgress, colorList }}>
       {children}
     </CartContext.Provider>
   );
