@@ -35,7 +35,7 @@ const Home = () => {
             data-v-f518367b="" 
             preload="metadata"
           >
-              <source src="/media/homepage/Woshi Homepage Video 2.mov" type="video/mp4" data-v-f518367b="" />
+              <source src="https://cdn.shopify.com/videos/c/o/v/002d5285f13644a3a4b4ae49a2dc2d8e.mov" type="video/mp4" data-v-f518367b="" />
           </video> 
         </div>
         
@@ -120,7 +120,7 @@ const Home = () => {
         </div>  
       </div>
 
-      <Popup 
+      {/* <Popup 
         PromoLink="https://www.tokyonightfest.com/" 
         imgSrc="" 
         video="/logo/tokyox2025/VERTICAL LAST 123.mp4"
@@ -132,8 +132,8 @@ const Home = () => {
           `} 
         code="@NRG Center - Houston, TX"
         extra="/logo/tokyox2025/Logo 2025.png"
-        on={true}
-      />
+        on={false}
+      /> */}
     </main>
     </>
   );
