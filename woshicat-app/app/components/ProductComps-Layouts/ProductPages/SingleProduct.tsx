@@ -166,8 +166,8 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                 className='object-cover'
             />
         </div>
-        <div className='h-fit w-full text-lg p-5 lg:w-4/5 mx-auto flex items-start' key={item.id}>
-            <div className='flex justify-center items-center grid md:grid-cols-5 gap-8 relative'>
+        <div className='h-fit w-full text-lg lg:w-4/5 mx-auto flex items-start' key={item.id}>
+            <div className='flex justify-center items-start grid md:grid-cols-6 gap-8 relative'>
                 {/* Apparel Images */}
                 {item.images.length > 0 && (
                     <div className='relative md:col-span-3 bg-white rounded-md flex justify-center'>
@@ -227,7 +227,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                     
                 )}
                     
-                <div className='md:col-span-2 h-full w-full flex flex-col justify-start relative gap-4'>
+                <div className='md:col-span-3 min-h-screen w-full relative gap-4'>
                     <div className='w-full'>
                         <h3 className="text-3xl font-bold text-black">{item.title}</h3>
                         <p className={`my-3 text-xl text-stone-900 ${Number(item.price) > 0 ? '':'hidden'}`}>{currFormat.format(Number(item.price))}</p>

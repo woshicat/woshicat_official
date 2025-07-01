@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import EmailList from "../email-list/EmailList";
+import EmailList from "./email-list/EmailList";
 
 const Footer = () => {
     return (

@@ -65,6 +65,9 @@ export const collectionsInfoQuery = `
             url
             altText
           }
+          metafield(namespace: "collection", key: "featured") {
+            value
+          }
         }
       }
     }

@@ -84,7 +84,7 @@ const ProductCards = () => {
           unoptimized={true}
         />
       </div> : 
-      <div className={`grid grid-cols-2 md:grid-cols-3 w-full md:w-4/5 mx-auto lg:grid-cols-5 gap-2 fade-in ${!loading ? 'show' : ''} `}>
+      <div className={`grid grid-cols-2 md:grid-cols-3 w-full md:w-4/5 mx-auto lg:grid-cols-4 gap-2 fade-in ${!loading ? 'show' : ''} `}>
         {/* Render your products here using the 'products' state */}
         {products.filter(product => {
           // Show all if no filter is selected

@@ -102,7 +102,8 @@ async function getCollectionInfo(): Promise<string[]> {
         handle: collection.node.handle,
         title: collection.node.title,
         imgSrc: collection.node.image.url,
-        imgAlt: collection.node.image.altText
+        imgAlt: collection.node.image.altText,
+        featured: collection.node.metafield.value
       }
     })
     return collectionDisplay;
@@ -115,6 +116,32 @@ async function getCollectionInfo(): Promise<string[]> {
 export async function getCollectionInfoHelper() {
   const collectionInfo = await getCollectionInfo();
   return collectionInfo;
+}
+
+async function getFeaturedCollection(): Promise<string[]> {
+  const { data, errors } = await client.request(collectionsInfoQuery);
+  try {
+    const featured = data.collections.edges.map((collection: any) => {
+      return {
+        handle: collection.node.handle,
+        title: collection.node.title,
+        imgSrc: collection.node.image.url,
+        imgAlt: collection.node.image.altText,
+        featured: collection.node.metafield.value
+      }
+
+    })
+
+    return featured.filter((collection: any) => collection.featured === 'true');
+  } catch (error) {
+    console.error('Error fetching featured collection:', errors);
+    throw errors;
+  }
+}
+
+export async function getFeaturedCollectionHelper() {
+  const featuredCollection = await getFeaturedCollection();
+  return featuredCollection;
 }
 
 async function getCollectionByHandle(handle: string): Promise<any[]> {
