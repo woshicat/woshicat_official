@@ -92,6 +92,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
     },[selectedSize, selectedColor]);
 
     function selectAccessoryID(): string {
+        console.log(item.variants.id)
         return item.variants.id;
     }
 // --------------------------------------------------------------------------------------------------------------------------
@@ -111,7 +112,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
         setCartItemsLoading(true);
         if (hasNoVariants()) {
             const selectedItem = selectAccessoryID();
-            //await addToCart(selectedItem, quantity);
+            await addToCart(selectedItem, quantity);
             console.log(selectedItem)
             setCartUpdated(true);
             setCartOpen(true);
@@ -119,7 +120,8 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
             setCartItemsLoading(false);
         } else {
             const selectedItem = await selectVariantByID;
-            //await addToCart(selectedItem, quantity);
+            console.log(selectedItem);
+            await addToCart(selectedItem, quantity);
             console.log(selectedItem)
             setCartUpdated(true);
             setCartOpen(true);
@@ -164,8 +166,8 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                 className='object-cover'
             />
         </div>
-        <div className='h-full w-full text-lg p-5 lg:w-4/5 mx-auto flex items-start' key={item.id}>
-            <div className='flex justify-center items-start grid md:grid-cols-5 gap-8'>
+        <div className='h-fit w-full text-lg p-5 lg:w-4/5 mx-auto flex items-start' key={item.id}>
+            <div className='flex justify-center items-center grid md:grid-cols-5 gap-8 relative'>
                 {/* Apparel Images */}
                 {item.images.length > 0 && (
                     <div className='relative md:col-span-3 bg-white rounded-md flex justify-center'>
@@ -225,7 +227,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                     
                 )}
                     
-                <div className='md:col-span-2 h-full w-full flex flex-col justify-center relative gap-4'>
+                <div className='md:col-span-2 h-full w-full flex flex-col justify-start relative gap-4'>
                     <div className='w-full'>
                         <h3 className="text-3xl font-bold text-black">{item.title}</h3>
                         <p className={`my-3 text-xl text-stone-900 ${Number(item.price) > 0 ? '':'hidden'}`}>{currFormat.format(Number(item.price))}</p>
@@ -300,22 +302,33 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                         </>
                     )}
                     <div className='w-full flex gap-2 mt-10'>
-                        <div className="mt-4 flex items-center">
-                            <select
-                            id="quantity"
-                            name="quantity"
-                            value={quantity}
-                            onChange={handleQuantitySelection}
-                            className="w-16 h-full border border-gray-300 rounded-sm p-1 text-center"
-                            >
-                            {[...Array(5)].map((_, i) => (
-                                <option key={i + 1} value={i + 1}>
-                                {i + 1}
-                                </option>
-                            ))}
-                            </select>
-                        </div>
                         {!hasNoVariants() && (
+                            <>
+                            <div className="mt-4 flex items-center">
+                                <select
+                                id="quantity"
+                                name="quantity"
+                                value={quantity}
+                                onChange={handleQuantitySelection}
+                                className="w-16 h-full border border-gray-300 rounded-sm p-1 text-center"
+                                >
+                                {[...Array(5)].map((_, i) => {
+                                    const quantity = i + 1;
+                                    const inventory = item.variants.filter((variant: any) => variant.title === `${selectedSize} / ${selectedColor}`);
+                                    
+                                    return (
+                                        <option
+                                        key={quantity}
+                                        value={quantity}
+                                        disabled={(!selectedColor && !selectedSize) || (inventory[0] && inventory[0].quantity < quantity)}
+                                        >
+                                        {quantity}
+                                        </option>
+                                    );
+                                    })}
+
+                                </select>
+                            </div>
                             <button
                                 className={`rounded-sm flex items-center justify-center grid grid-cols-6 w-3/5 mt-4 p-2 text-md font-semibold text-white shadow-sm bg-stone-400 transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${selectedColor && selectedSize ? 'opacity-100 hover:bg-stone-500' : 'opacity-50 pointer-events-none'}`}
                                 disabled={
@@ -332,10 +345,36 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                     {isLoading ? <LoadingIcon/> : 'Add to Cart'}
                                 </div>
                             </button>
+                            </>
                         )}
                         {hasNoVariants() && (
+                            <>
+                            <div className="mt-4 flex items-center">
+                                <select
+                                id="quantity"
+                                name="quantity"
+                                value={quantity}
+                                onChange={handleQuantitySelection}
+                                className="w-16 h-full border border-gray-300 rounded-sm p-1 text-center"
+                                >
+                                {[...Array(5)].map((_, i) => {
+                                    const quantity = i + 1;
+                                    
+                                    return (
+                                        <option
+                                        key={quantity}
+                                        value={quantity}
+                                        disabled={(!selectedColor && !selectedSize) || (item.inventoryAvailable && item.inventoryAvailable < quantity)}
+                                        >
+                                        {quantity}
+                                        </option>
+                                    );
+                                    })}
+
+                                </select>
+                            </div>
                             <button
-                                className={`rounded-sm flex items-center justify-center grid grid-cols-6 bg-stone-400 w-3/5 mt-4 p-2 text-md font-semibold text-white shadow-sm hover:bg-stone-500 transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${quantity === 0 || item.quantity <= 0 ? 'opacity-50 pointer-events-none':'opacity-100'}`}
+                                className={`rounded-sm flex items-center justify-center grid grid-cols-6 bg-stone-400 w-3/5 mt-4 p-2 text-md font-semibold text-white shadow-sm hover:bg-stone-500 transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${quantity === 0 || item.quantity <= quantity ? 'opacity-50 pointer-events-none':'opacity-100'}`}
                                 disabled={
                                     item.quantity < quantity
                                 }
@@ -348,13 +387,15 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                     {isLoading ? <LoadingIcon/> : 'Add to Cart'}
                                 </div>
                             </button>
+                            </>
                         )}
                     </div>
+                    {/* Product Description: Need to make components for product description and add to cart button */}
+                    <div className='w-full md:col-span-4 my-8 flex flex-col items-start text-lg gap-4'>
+                        <ProductDescription description={item.description}/>
+                    </div>
                 </div>
-                {/* Product Description: Need to make components for product description and add to cart button */}
-                <div className='w-full md:col-span-4 my-8 flex flex-col items-start text-lg gap-4'>
-                    <ProductDescription description={item.description}/>
-                </div>
+                
             </div>
         </div>
         </>

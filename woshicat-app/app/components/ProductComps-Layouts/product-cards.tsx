@@ -56,7 +56,7 @@ const ProductCards = () => {
     >
       {`Shop / ${filter}`}
     </div>
-    <div className='hidden mx-auto w-4/5 lg:flex gap-4 items-center justify-start mb-8'>
+    <div className='hidden mx-auto w-full lg:w-4/5 lg:flex max-md:items-start gap-4 items-center justify-start mb-8'>
       <div>
         {`Filter by Collection:`}
       </div>
@@ -84,7 +84,7 @@ const ProductCards = () => {
           unoptimized={true}
         />
       </div> : 
-      <div className={`grid grid-cols-2 w-full md:w-4/5 px-2 mx-auto md:grid-cols-4 gap-2 fade-in ${!loading ? 'show' : ''} `}>
+      <div className={`grid grid-cols-2 md:grid-cols-3 w-full md:w-4/5 mx-auto lg:grid-cols-5 gap-2 fade-in ${!loading ? 'show' : ''} `}>
         {/* Render your products here using the 'products' state */}
         {products.filter(product => {
           // Show all if no filter is selected
@@ -103,7 +103,7 @@ const ProductCards = () => {
             <div className={`bg-white flex justify-center overflow-hidden`}>
               <Link className='w-full flex justify-center bg-white' href={`/collections/${product.collection}/${product.handle}`} passHref>
               {/* Render product details */}
-              <div className='relative aspect-square flex justify-center items-center'>
+              <div className='relative flex justify-center items-center aspect-square min-h-full'>
                 {/* Default product image */}
                 <img 
                   src={product.images[0].url} 
@@ -113,14 +113,14 @@ const ProductCards = () => {
                 
                 {/* Hover image */}
                 <img 
-                  src={product.images[3].url} 
-                  alt={product.images[3].altText} 
+                  src={product.images[product.images.length - 2].url} 
+                  alt={product.images[product.images.length - 2].altText} 
                   className={`object-contain max-sm:hidden absolute top-0 left-0 w-full h-full opacity-0 transition-opacity duration-125 ease-in-out bg-white sm:hover:opacity-100`}
                 />
               </div>
               </Link>
             </div>
-            <div className='flex w-full p-2 text-xs'>
+            <div className='flex w-full p-2 text-xs gap-2'>
               <div className="text-stone-700 me-auto lg:text-sm">{product.name}</div>
               <div className="text-stone-700 ms-auto lg:text-sm">{currFormat.format(Number(product.price))}</div>
             </div>

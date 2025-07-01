@@ -167,7 +167,7 @@ export const productByHandle = (handle: string) => {
   )
 };
 // Cart and Checkout Mutations/Queries
-export const createCartMutation = (productID: string, quantity: number) => {
+export const createCartMutation = (productVariantID: string, quantity: number) => {
   return (
     `
       mutation {
@@ -176,7 +176,7 @@ export const createCartMutation = (productID: string, quantity: number) => {
             lines: [
               {
                 quantity: ${quantity}
-                merchandiseId: "${productID}"
+                merchandiseId: "${productVariantID}"
               }
             ]
           }
@@ -184,43 +184,7 @@ export const createCartMutation = (productID: string, quantity: number) => {
           cart {
             id
             createdAt
-            updatedAt
-            checkoutUrl
-            lines(first:20) {
-              edges {
-                node {
-                  id
-                  merchandise {
-                    ... on ProductVariant {
-                      id
-                      title
-                      quantityAvailable
-                      price {
-                        amount
-                        currencyCode
-                      }
-                      product {
-                        collections(first:1) {
-                          edges {
-                            node {
-                              handle
-                            }
-                          }
-                        }  
-                        images(first:1) {
-                          edges {
-                            node {
-                              url
-                              altText
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
+            updatedAt 
           }
         }
       }
@@ -237,6 +201,148 @@ export const validateCartQuery = (cartID: string) => {
           id
           createdAt
           updatedAt
+        }
+      }
+    `
+  )
+}
+export const addLineItemQuery = (lines: string, cartID: string) => {
+  return (
+    `
+      mutation {
+        cartLinesAdd(
+          cartId: "${cartID}"
+          lines: ${lines}
+        ) {
+          cart {
+            id
+            lines(first: 20) {
+              edges {
+                node {
+                  id
+                  quantity
+                  merchandise {
+                    ... on ProductVariant {
+                      id
+                    }
+                  }
+                }
+              }
+            }
+            cost {
+              subtotalAmount {
+                amount
+                currencyCode
+              }
+            }
+          }
+        }
+      }
+    `
+  )
+}
+export const getCartQuery = (cartID: string) => {
+  return (
+    `
+      query {
+        cart(
+          id: "${cartID}"
+        ) {
+          id
+          createdAt
+          updatedAt
+          lines(first: 25) {
+            edges {
+              node {
+                id
+                quantity
+                merchandise {
+                  ... on ProductVariant {
+                    id
+                    title
+                    quantityAvailable
+                    image {
+                      url
+                      altText
+                    }
+                    price {
+                      amount
+                      currencyCode
+                    }
+                    product {
+                      handle
+                      title
+                      collections(first:1) {
+                        edges {
+                          node {
+                            handle
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          cost {
+            subtotalAmount {
+              amount
+              currencyCode
+            }
+          }
+        }
+      }
+    `
+  )
+}
+export const updateCartQuery = (cartID: string, lines: string) => {
+  return (
+    `
+      mutation {
+        cartLinesUpdate(
+          cartId: "${cartID}"
+          lines: ${lines}
+        ) {
+          cart {
+            id
+            updatedAt
+            lines(first: 25) {
+              edges {
+                node {
+                  id
+                  quantity
+                  merchandise {
+                    ... on ProductVariant {
+                      id
+                      title
+                    }
+                  }
+                }
+              }
+            }
+            cost {
+              subtotalAmount {
+                amount
+                currencyCode
+              }
+            }
+          }
+        }
+      }
+    `
+  );
+}
+export const getCheckoutQuery = (cartID: string) => {
+  return (
+    `
+      {
+        cart(
+          id: "${cartID}"
+        ) {
+          id
+          updatedAt
+          checkoutUrl
         }
       }
     `
