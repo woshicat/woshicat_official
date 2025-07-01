@@ -321,6 +321,7 @@ export async function addToCart(
   }
 }
 
+// get cart function. calls shopify storefront api through GraphQl query
 export async function getCart() {
   const cartID = (await cookies()).get('cartID');
   if (!cartID || !(await validateCart())) {
@@ -354,12 +355,14 @@ export async function getCart() {
   
 }
 
+// Find line item id through variant ID. returns the first line item found
 export async function findLineItemId(variantId: string) {
   const cartItems = await getCart();
   const lineItems = cartItems.filter((item: any) => item.variantId === variantId);
   return lineItems[0] || null;
 }
 
+// update item quantity in cart. used for increasing, decreasing, and removing line item
 export async function updateCartQuantity(variantID: string, quantity: number): Promise<void> {
   const cartID = (await cookies()).get('cartID');
   if (!cartID || !validateCart()) {
@@ -380,7 +383,6 @@ export async function updateCartQuantity(variantID: string, quantity: number): P
 	`
   const update = updateCartQuery(cartID.value, lineItemToUpdate)
   const { data, errors } =  await client.request(update);
-  // console.log(data);
   if (data) {
     console.log('line item updated, new quantity: ', quantity);
   } else {
@@ -389,6 +391,7 @@ export async function updateCartQuantity(variantID: string, quantity: number): P
   }
 };
 
+// validates cart and calls for
 export async function FinalCheckout() {
   const cartId = (await cookies()).get('cartID')?.value;
   const validCart = await validateCart();
@@ -405,17 +408,3 @@ export async function FinalCheckout() {
   
   return;
 };
-
-// export async function FinalCheckout() {
-//   const checkoutID = (await cookies()).get('checkoutID');
-//   const shopifyCheckout = await client.checkout.fetch(checkoutID!.value);
-  
-//   if (shopifyCheckout.webUrl) {
-//     return shopifyCheckout.webUrl;
-//   }
-// }
-
-// export async function FetchPrivacyPolicy() {
-//   const privacy = (await client.shop.fetchPolicies()).privacyPolicy?.body!;
-//   return privacy;
-// }

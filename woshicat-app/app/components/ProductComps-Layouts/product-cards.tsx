@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { getCollectionNamesHelper, getAllProductsHelper } from '../../server_actions/action';
 import Link from 'next/link';
-import FadeInImage from '../animationComps/FadeInImages';
+import FadeInImage from '../transitions-navigation/FadeInImages';
 import Image from 'next/image';
 
 const ProductCards = () => {

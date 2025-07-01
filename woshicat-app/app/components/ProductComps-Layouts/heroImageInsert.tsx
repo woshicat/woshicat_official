@@ -13,7 +13,7 @@ const CoverHeader: React.FC<CoverHeaderProp> = ({ src, alt, header, additional }
     return (
         <>
             {header && (
-                <div className="absolute left-0 text-4xl md:text-7xl text-white w-full h-full text-start flex items-center z-[999]">
+                <div className="absolute left-0 text-4xl md:text-7xl text-white w-screen h-full text-start flex items-center z-[999]">
                     <h1 className="bg-black/30 p-4 w-full h-full flex items-center">{header}</h1>
                 </div>
             )}

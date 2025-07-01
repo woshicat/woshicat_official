@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import AutoCarousel from "./components/autoCarousel";
 import Popup from "./components/popups/popupCard";
-import Square from "./components/bento-layout/square";
+// import Square from "./components/bento-layout/square";
 import TwoOneRect from "./components/bento-layout/two-one-rect";
 import ShopNowButton from "./components/ShopNowButton";
 import CollectionListing from "./components/collection-listings/collectionListing";

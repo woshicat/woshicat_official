@@ -37,6 +37,7 @@ const CollectionListing: React.FC<DisplayProps> = ({ addClass }) => {
               <Square
               link={`/collections/${collection.handle}`}
               collectionName={`${collection.title}`}
+              shopNow={true}
               > 
                 <Image 
                   className="aspect-square object-cover absolute top-0 left-0 bottom-0 right-0" 
