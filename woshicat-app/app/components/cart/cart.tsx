@@ -105,7 +105,7 @@ const Cart: React.FC = () => {
                                     <img
                                     src={item.imageUrl}
                                     alt={item.handle}
-                                    className="w-24 h-24 object-cover object-bottom rounded-md mr-2"
+                                    className="w-24 h-24 object-cover bg-stone-100 aspect-square rounded-md mr-2"
                                     />
                                 </Link>
                                 <div>

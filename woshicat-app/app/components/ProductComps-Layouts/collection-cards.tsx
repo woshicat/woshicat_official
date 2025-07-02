@@ -60,7 +60,7 @@ const CollectionCards: React.FC<CollectionType> = ({ collectionHandle }) => {
         src={products[0].collectionImg} 
         alt={products[0].collectionAlt}
         header={products[0].collectionTitle}
-        additional="object-[25%_58%] object-cover object inset-0 h-full w-full"
+        additional="object-[25%_63%] object-cover inset-0 w-full"
       />
     </div>
     <div className={`grid grid-cols-2 w-full md:w-4/5 mx-1 mx-auto lg:grid-cols-4 gap-2 fade-in ${!loading ? 'show' : ''} `}>
