@@ -205,6 +205,7 @@ async function getProductByHandle(handle: string): Promise<any> {
         title: data.product.title,
         quantity: data.product.totalInventory
       };
+
     
       return {
         id: data.product.id,

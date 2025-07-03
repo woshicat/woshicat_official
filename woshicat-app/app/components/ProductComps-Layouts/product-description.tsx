@@ -19,7 +19,7 @@ const ProductDescription: React.FC<Description> = ({ description }) => {
                 <p className="font-medium text-xl mb-2">Description</p>
                 {updateDesc[0]}
             </div>
-            <div className="border-b border-stone-300 w-full pb-2"> 
+            <div className="relative w-full pb-3"> 
                 <Collapse plus={'Product Details +'} minus={'Product Details -'} classProp='w-full text-stone-500 pb-1 hover:text-black transition duration-200'>
                     {updateDesc.slice(1).map((val: string, index) => (
                         <div className="w-full" key={index}>

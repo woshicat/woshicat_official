@@ -167,10 +167,10 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
             />
         </div>
         <div className='h-fit w-full text-lg lg:w-4/5 mx-auto flex items-start' key={item.id}>
-            <div className='flex justify-center items-start grid md:grid-cols-6 gap-8 relative'>
+            <div className='flex justify-center items-start grid lg:grid-cols-6 gap-8 relative'>
                 {/* Apparel Images */}
                 {item.images.length > 0 && (
-                    <div className='relative md:col-span-3 bg-white rounded-md flex justify-center'>
+                    <div className='relative col-span-6 lg:col-span-3 bg-white rounded-md flex justify-center'>
                         {/* Render product details */}
                         {/* Add a carousel for images inside current div */}
                         <Carousel
@@ -178,7 +178,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                 <button
                                     color="black"
                                     onClick={handlePrev}
-                                    className="absolute top-2/4 left-3 -translate-y-2/4 rounded-md p-3 hover:bg-black/20 transition duration-200"
+                                    className="z-[51] absolute top-2/4 left-3 -translate-y-2/4 rounded-md p-3 hover:bg-black/20 transition duration-200"
                                 >
                                   <Image src={'/icons/caret-left-solid.svg'} alt={'left arrow'} width={8} height={1}/>
                                 </button>
@@ -187,7 +187,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                 <button
                                     color="black"
                                     onClick={handleNext}
-                                    className="absolute top-2/4 right-3 -translate-y-2/4 rounded-md p-3 hover:bg-black/20 transition duration-200"
+                                    className="z-[51] absolute top-2/4 right-3 -translate-y-2/4 rounded-md p-3 hover:bg-black/20 transition duration-200"
                                 >
                                   <Image src={'/icons/caret-right-solid.svg'} alt={'right arrow'} width={8} height={1}/>
                                 </button>
@@ -195,11 +195,11 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                             className="flex w-full items-center overflow-hidden aspect-square"
                             placeholder={undefined}
                             navigation={({ setActiveIndex, activeIndex, length }) => (
-                                <div className="absolute bottom-4 left-2/4 z-50 flex -translate-x-2/4 gap-2 max-xl:hidden">
+                                <div className="absolute w-full bottom-3 z-50 flex justify-center gap-2 max-md:hidden">
                                     {new Array(length).fill("").map((_, i) => (
                                         <span
                                             key={i}
-                                            className={`block flex justify-center items-center h-1 cursor-pointer transition-all content-[''] ${activeIndex === i ? "w-12 mb-4" : "w-12 mb-4 opacity-25"}`}
+                                            className={`block flex justify-center items-center h-1 cursor-pointer transition-all content-[''] ${activeIndex === i ? "w-9 mb-4" : "w-9 mb-4 opacity-50"}`}
                                             onClick={() => setActiveIndex(i)}
                                         >
                                             <Image
@@ -214,12 +214,21 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                 </div>
                             )} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} >
                             {item.images.map((image: {url: string, altText: string}, index: number) => (
-                                <img
-                                    key={index}
-                                    src={image.url}
-                                    alt={image.altText}
-                                    className='mx-auto snap-center pointer-events-none object-cover h-full'
-                                />
+                                <div key={index} className='w-full h-full flex justify-center items-center relative'>
+                                    <img
+                                        src={image.url}
+                                        alt={image.altText}
+                                        className='mx-auto snap-center pointer-events-none object-cover h-full'
+                                    />
+                                    {image.altText && image.altText.includes('Size') && (
+                                        <div className='flex justify-end items-center absolute bottom-0 right-0 h-fit w-fit text-xs'>
+                                            {image.altText.split('/')[0]}
+                                            <br></br>
+                                            {image.altText.split('/')[1]}
+                                        </div>
+                                    )}
+                                    
+                                </div>
                             ))}
                         </Carousel>
                         
@@ -227,7 +236,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                     
                 )}
                     
-                <div className='md:col-span-3 min-h-screen w-full relative gap-4'>
+                <div className='p-2 lg:p-0 col-span-6 lg:col-span-3 min-h-screen w-full relative gap-4'>
                     <div className='w-full'>
                         <h3 className="text-3xl font-bold text-black">{item.title}</h3>
                         <p className={`my-3 text-xl text-stone-900 ${Number(item.price) > 0 ? '':'hidden'}`}>{currFormat.format(Number(item.price))}</p>
@@ -391,7 +400,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                         )}
                     </div>
                     {/* Product Description: Need to make components for product description and add to cart button */}
-                    <div className='w-full md:col-span-4 my-8 flex flex-col items-start text-lg gap-4'>
+                    <div className='w-full h-full md:col-span-3 my-6 flex flex-col items-start text-lg gap-4'>
                         <ProductDescription description={item.description}/>
                     </div>
                 </div>

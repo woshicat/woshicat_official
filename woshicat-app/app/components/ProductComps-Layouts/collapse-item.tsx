@@ -20,11 +20,11 @@ const Collapse: React.FC<CollapseProps> = ({ children, plus, minus, classProp}) 
         <>
             <button 
                 onClick={toggleItem} 
-                className={`text-xl font-medium flex ${classProp}`}
+                className={`text-lg flex ${classProp}`}
             >
                 {openItem ? minus || ' - ' : plus || ' + '}
             </button>
-            <div className={`collapse-item flex flex-col justify-center w-full h-fit text-base ${openItem ? 'open' : ''}`}>
+            <div className={`collapse-item absolute flex flex-col justify-center w-full text-base ${openItem ? 'open' : ''}`}>
                 {children}
             </div>
         </>

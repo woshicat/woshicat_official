@@ -126,7 +126,7 @@ export const productByHandle = (handle: string) => {
           description
           productType
           tags
-          images(first:15) {
+          images(first:10) {
             edges {
               node {
                 url
