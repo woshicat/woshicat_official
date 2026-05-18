@@ -2,9 +2,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Form from 'next/form';
 import AddEmailSubscriber from "./action-klaviyo";
-// import { getCustomerNewsletterStatus } from "./action-klaviyo";
+import DOMPurify from 'dompurify';
+
 
 interface EmailListProps {
   clicked?: boolean
@@ -21,7 +21,7 @@ const EmailList: React.FC<EmailListProps> = ({ clicked }) => {
   };
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+    const value = DOMPurify.sanitize(e.target.value);
     setEmail(value);
     setIsEmailValid(validateEmail(value));
   };

@@ -38,3 +38,6 @@ next-env.d.ts
 # Folders
 /test-kit
 /Tests-and-stuff.DS_Store
+
+# Local Netlify folder
+.netlify

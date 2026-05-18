@@ -289,6 +289,9 @@ export const productByHandle = (handle: string) => {
           media(first:15, reverse:true) {
             edges {
               node {
+                previewImage {
+                  url
+                }
                 ... on Video {
                   id
                   alt
@@ -298,6 +301,7 @@ export const productByHandle = (handle: string) => {
                     width
                     height
                     mimeType
+
                   }
                 }
               }
@@ -556,4 +560,37 @@ export const productRecommendationsQuery = (handle: string) => {
       }
     `
   )
-}
+};
+
+export const searchQuery = (x: string) => {
+    const itemSearch = `
+        predictiveSearch(
+            query: "${x}"
+            searchableFields: TITLE
+            unavailableProducts: LAST
+            limitScope: EACH
+            limit: 10
+        ) {
+                products {
+                    id
+                    handle
+                    title
+                    priceRange {
+                        maxVariantPrice {
+                        currencyCode
+                        amount
+                        }
+                }
+                collections(first: 1) {
+                    edges {
+                        node {
+                            handle
+                        }
+                    }
+                }
+            }
+        }
+    `;
+
+    return itemSearch;
+};

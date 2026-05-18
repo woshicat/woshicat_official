@@ -148,7 +148,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
         const itemColorOnly = item.variants.find(
             (variant: any) => variant.title === `${selectedColor}`
         )
-        
+        console.log(itemColorOnly)
         return itemColorOnly ? itemColorOnly.id : null;
 
     },[selectedColor]);
@@ -255,17 +255,17 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
         
         <div className={`relative flex flex-col w-full mx-auto ${darkMode ? 'bg-stone-900/95 dark-text' : 'light-text bg-white/95'} rounded-t-[8px] pb-20`}>
             <div className='relative h-fit w-full text-lg lg:w-[90vw] mx-auto flex flex-col justify-start items-center' key={item.id}>
-                <div className='mt-5 relative flex justify-center items-start grid lg:grid-cols-8 mb-3 gap-4'>
+                <div className='mt-5 relative flex justify-center items-start grid lg:grid-cols-8 mb-3 gap-4 pe-0.5'>
                     {/* Apparel Images */}
                     {item.images.length > 0 && (
                         <>
                         <div className='relative col-span-8 rounded-md lg:hidden flex justify-center'>
                             {/* Render product details */}
                             {/* Add a carousel for images inside current div */}
-                            <ProductCarousel images={item.images}>
-                                {item.images.map((image: {url: string, altText: string}, index: number) => (
+                            <ProductCarousel images={item.images} video={item.video ? item.video : undefined}>
+                                {item.images.map((image: {url: string, altText: string, width: number, height: number}, index: number) => (
                                     <div key={index} 
-                                        className='w-full h-full aspect-4/5 flex justify-center items-center relative'
+                                        className={`w-full h-full aspect-4/5 flex justify-center items-center relative`}
                                         >
                                         <img
                                             src={image.url}
@@ -282,6 +282,23 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                         
                                     </div>
                                 ))}
+                                {item.video !== undefined && item.video.map((vid: any, index: number) => (
+                                    <section
+                                        key={index}
+                                        className={`overflow-hidden w-full h-full`}>
+                                        <Suspense fallback={<p className='h-full w-full flex justify-center items-center text-center'>Loading video...</p>}>
+                                    
+                                                <VideoComponent 
+                                                    url={vid.url} 
+                                                    alt={vid.alt} 
+                                                    width={vid.width}
+                                                    height={vid.height}
+                                                    type={'video/mp4'}/>
+                                            
+                                        </Suspense>
+                                    </section>
+                                )
+                                )}
                             </ProductCarousel>
                             
                         </div>
@@ -290,7 +307,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                         <div className='relative col-span-4 rounded-lg overflow-hidden max-lg:hidden grid grid-cols-2 flex justify-center items-center'>
                             {/* Render product details */}
                             {item.images.map((image: {url: string, altText: string, width: number, height: number}, index: number) => (
-                                <div key={index} className={`w-full h-full ${image.height > image.width ? 'aspect-4/5' : 'aspect-10/7' } flex justify-center items-center relative`}>
+                                <div key={index} className={`w-full h-full ${image.height > image.width ? 'aspect-4/5' : 'aspect-8/5' } flex justify-center items-center relative`}>
                                     <img
                                         src={image.url}
                                         alt={image.altText || `Image of the ${item.title}`}
@@ -301,6 +318,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                             setImages(item.images);
                                         }}
                                     />
+                                    
                                     {image.altText && image.altText.includes('Size') && (
                                         <div className={`flex justify-end items-center absolute bottom-0 right-0 h-fit w-fit text-xs p-1 rounded-md ${darkMode ? 'bg-stone-900/60 dark-text' : 'light-text bg-white/60'}`}>
                                             {image.altText.split('/')[0]}
@@ -308,20 +326,26 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                             {image.altText.split('/')[1]}
                                         </div>
                                     )}
-                                    
                                 </div>
+                                
                             ))}
-                            {item.video !== undefined && (
-                        <section className={`overflow-hidden w-full h-full ${item.images.length % 2 === 0 ? "col-span-2 aspect-5/6" : ""} ${(item.video.width > item.video.height) ? "col-span-2 aspect-10/9" : "aspect-5/6"}`}>
-                                <Suspense fallback={<p className='h-full w-full flex justify-center items-center text-center'>Loading video...</p>}>
-                                    <VideoComponent 
-                                        url={item.video.url} 
-                                        alt={item.video.alt} 
-                                        width={item.video.width}
-                                        height={item.video.height}
-                                        type={'video/mp4'}/>
-                                </Suspense>
-                            </section>
+                            {item.video && (
+                                item.video.map((vid: any, index: number) => (
+                                    <section
+                                        key={index}
+                                        className={`overflow-hidden w-full h-full ${(vid.width > vid.height) ? "aspect-10/7" : "aspect-5/6"}`}>
+                                        <Suspense fallback={<p className='h-full w-full flex justify-center items-center text-center'>Loading video...</p>}>
+                                            
+                                                <VideoComponent 
+                                                    url={vid.url} 
+                                                    alt={vid.alt} 
+                                                    width={vid.width}
+                                                    height={vid.height}
+                                                    type={'video/mp4'}/>
+                                            
+                                        </Suspense>
+                                    </section>
+                                ))
                             )}
                         </div>
                         </>
@@ -358,6 +382,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                                         handleColorSelection(variant.color)
                                                         }
                                                 }
+                                                disabled={variant.quantity <= 0}
                                             >  
                                             </button>
                                         );
@@ -498,7 +523,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                     </select>
                                 </div>
                                 <button
-                                    className={`rounded-lg flex items-center justify-center grid grid-cols-6 bg-red-800/50 w-3/5 p-2 text-md font-semibold text-white shadow-xs hover:bg-red-800 transition duration-300 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${quantity === 0 || item.quantity < quantity ? 'opacity-50 pointer-events-none':'opacity-100'}`}
+                                    className={`rounded-lg flex items-center justify-center grid grid-cols-6 bg-red-800/50 w-3/5 p-2 text-md font-semibold text-white shadow-xs hover:bg-red-800 transition duration-300 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-600 ${quantity <= 0 || item.quantity < quantity ? 'opacity-50 pointer-events-none':'opacity-100'}`}
                                     disabled={
                                         item.quantity < quantity
                                     }
@@ -521,23 +546,6 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                         </div>
                     </div>
                 </div>
-                
-                {/* <div className='col-span-8 flex justify-center items-center'>
-                    <section className='lg:w-1/2 h-full border-test'>get it now</section>
-                    {item.video !== undefined && (
-                    <section className={`overflow-hidden w-full lg:w-1/2 h-full rounded-lg ${item.video.width > item.video.height ? "aspect-16/9" : "aspect-4/5"}`}>
-                        <Suspense fallback={<p className='h-full w-full flex justify-center items-center text-center'>Loading video...</p>}>
-                            <VideoComponent 
-                                url={item.video.url} 
-                                alt={item.video.alt} 
-                                width={item.video.width}
-                                height={item.video.height}
-                                type={'video/mp4'}/>
-                        </Suspense>
-                    </section>
-                    )}
-                </div> */}
-                {/*  */}
                 
                 {/* Product Recommendations */}
                 <div className={`h-fit w-full text-lg mx-auto flex items-start mt-12 mb-3 px-1 ${darkMode ? 'dark-text' : 'light-text'}`}>
