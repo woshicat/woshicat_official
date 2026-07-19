@@ -9,7 +9,7 @@ export default function TransitionSlide() {
     
     return (
         <>
-        <motion.div
+        {/* <motion.div
             initial={{ opacity: 1 }}
             animate={{ opacity: 0, transition: { duration: 0.5, ease: "circOut" } }}
             exit={{ opacity: 0, transition: { duration: 0.5, ease: "circIn" } }}
@@ -18,7 +18,7 @@ export default function TransitionSlide() {
             key={pathname}
         >
             <Loader />
-        </motion.div>
+        </motion.div> */}
         </>
     )
 }
