@@ -56,7 +56,9 @@ const Header = () => {
                 </div>
                 
                 <CartShow />
+                <section className={`rounded-[12px] transition duration-500 absolute top-[75px] w-full flex justify-center items-center h-fit p-2 text-sm ${!isVisible && !cartOpen ? '-translate-y-[95px]' : ''} ${darkMode ? `dark-text bg-stone-700/80 hover:bg-stone-700/90` : `bg-white/60 hover:bg-white/90 light-text`}`}>{`We're currently experiencing issues with our product pages loading on iOS mobile devices. Please use our website on desktop or Android devices while we troubleshoot this issue. Thanks!`}</section>
             </header>
+            
         </>
     )
 }
