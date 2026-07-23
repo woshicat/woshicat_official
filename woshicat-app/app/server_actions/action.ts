@@ -15,7 +15,8 @@ import {
   updateCartQuery, 
   getCheckoutQuery,
   productRecommendationsQuery,
-  featuredCollectionItems
+  featuredCollectionItems,
+  searchQuery
 } from './queries';
 
 const shopify_domain = process.env.SHOPIFY_STORE_DOMAIN;
@@ -27,6 +28,40 @@ const client = shopify({
   apiVersion: '2026-04',
 });
 
+async function productSearch(query: string) {
+  const { data, errors } = await client.request(searchQuery(query));
+  try {
+    const searchList = data.predictiveSearch.products.map((item: {
+      id: string, handle: string, title: string, priceRange: { maxVariantPrice: { amount: string } }, collections: {edges: { node: { handle: string } }[]}
+    }) => {
+      return {
+        id: item.id,
+        handle: item.handle,
+        title: item.title,
+        collection: item.collections.edges[0].node.handle,
+        price: item.priceRange.maxVariantPrice.amount
+      }
+    });
+
+    return searchList;
+  } catch (error) {
+    throw errors;
+  }
+};
+
+const forbiddenWords = ['select', 'delete', 'create', 'drop', 'alter', 'where'];
+
+function sanitize(query: string) {
+  const checkQuery = forbiddenWords.some((str: string) => query.includes(str));
+  return checkQuery;
+}
+
+export async function productSearchHelper(query: string) {
+  if (sanitize(query)) return null;
+
+  const search = await productSearch(query);
+  return search;
+};
 
 async function getProducts(cursor?: string | null): Promise<any[]> {
   const { data, errors } = await client.request(productsQuery(cursor));
@@ -291,7 +326,7 @@ async function getProductByHandle(handle: string): Promise<any> {
           (s: SourceFilter) =>
             s.url.includes('HD-1080p') && s.mimeType === "video/mp4"
         );
-
+        
         return {
           id: video.node.id,
           url: source?.url,
@@ -299,9 +334,10 @@ async function getProductByHandle(handle: string): Promise<any> {
           width: source?.width,
           height: source?.height || 1,
           mimeType: source?.mimeType,
+          thumbnail: video.node.previewImage.url
         };
       });
-    //console.log(videoMedia);
+    // console.log(videoMedia);
     if (data.product.tags.includes('no-variants')) {
       const images = data.product.images.edges.map((image: any) => {
         return {
@@ -335,7 +371,7 @@ async function getProductByHandle(handle: string): Promise<any> {
         images: images,
         type: data.product.productType,
         tags: data.product.tags,
-        video: videoMedia[0]
+        video: videoMedia
       };
     }
 
@@ -380,7 +416,7 @@ async function getProductByHandle(handle: string): Promise<any> {
       images: images,
       type: data.product.productType,
       tags: data.product.tags,
-      video: videoMedia[0]
+      video: videoMedia
     };
   } catch(error) {
     console.log(error);

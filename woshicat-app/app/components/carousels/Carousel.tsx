@@ -118,7 +118,7 @@ const ScrollingCarousel: React.FC<CarouselComponentProps> = ({ children, addClas
     useEffect(() => {
         setCarouselArrows(childRef.current?.childNodes.length! > 2);
         return () => {};
-    }, [childCount])
+    }, [childRef.current])
 
     if (windowSize.width === undefined) {
         

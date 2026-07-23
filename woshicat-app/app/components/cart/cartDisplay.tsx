@@ -126,7 +126,7 @@ const CartShow = () => {
                     <span className={`rounded-full absolute bottom-0 left-5 h-[0.5px] ${!darkMode ? 'bg-black/40' : 'bg-stone-200/40'} w-[95%]`} />
                 </div>
                 
-                <div className={`w-full h-full flex flex-col justify-start px-2 touch-pan-y overflow-auto ${cartItems.length <= 3 ? "overflow-y-none" : "overflow-y-scroll"} overscroll-contain ${darkMode ? 'text-stone-200 bg-stone-900/95' : 'bg-white/95'}`}>
+                <div className={`w-full h-4/5 flex flex-col justify-start px-2 touch-pan-y overflow-auto ${cartItems.length <= 3 ? "overflow-y-none" : "overflow-y-scroll"} overscroll-contain ${darkMode ? 'text-stone-200 bg-stone-900/95' : 'bg-white/95'}`}>
                 {cartItems.length > 0 ? (
                     <div className="w-full h-full rounded-[8px]">
                         {cartItems.map((item: any, i) => {

@@ -18,7 +18,6 @@ const ProductDetailPage = () => {
           <SingleProductCard handle={handle} />
         </div>
       </ProductPagesProvider>
-      <TransitionSlide />
       </>
     );
 }

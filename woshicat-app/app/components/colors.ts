@@ -10,6 +10,7 @@ const colors = new Map([
     ['hoverText', 'text-stone-900'],
     // Themed and character colors below
     ['Dreaming Benji', '#F89870'],
+    ['Dreaming Benji - Cloud Version', '#ecb299'],
     ['Dreaming Yoyo', '#516497'],
     ['Benji', '#F89870'],
     ['Yoyo', '#516497'],
