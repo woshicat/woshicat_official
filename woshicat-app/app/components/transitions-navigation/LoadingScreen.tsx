@@ -6,6 +6,7 @@ const Loader = () => {
     const { darkMode } = DarkMode();
 
     return (
+        <>
         <div className={`w-full h-full flex flex-col justify-center items-center ${darkMode ? 'bg-stone-900/90' : 'bg-white'}`}>
             <Image
                 src="/loading_assets/Yoyo_Walk_Cycle_Forward.gif"
@@ -16,6 +17,7 @@ const Loader = () => {
                 unoptimized={true}
             />
         </div>
+        </>
     )
 }
 

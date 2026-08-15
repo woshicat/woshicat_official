@@ -101,7 +101,7 @@ const ProductCarousel: React.FC<CarouselProps> = ({ children, images, video }) =
                             className={`block flex justify-center items-center rounded-md h-full cursor-pointer transition-all content-[''] ${currIndex === i ? "opacity-100 w-12" : "opacity-50 w-8"}`}
                             onClick={() => setCurrIndex(i)}
                         >
-                            {(images && i < childCount - video!.length) ? (
+                            {(images && i < childCount - (video ? video!.length : 0)) ? (
                                     <Image
                                         src={images[i].url}
                                         alt={images[i].altText}
@@ -129,7 +129,7 @@ const ProductCarousel: React.FC<CarouselProps> = ({ children, images, video }) =
                 ))}
             </section>
 
-            <div className={`bg-white w-full flex relative items-center justify-center overflow-hidden rounded-lg touch-x-none`} >                
+            <div className={`bg-transparent w-full flex relative items-center justify-center overflow-hidden rounded-lg touch-x-none`} >                
                 <button className={`absolute left-1 h-1/2 z-100 p-2 rounded-md opacity-10 hover:opacity-80 transition duration-300 bg-white`} onClick={prev} aria-description="previous slide button" disabled={childCount <= 1}>
                     <Image src={'/icons/caret-left-solid.svg'} alt={'left arrow'} width={10} height={1}/>
                 </button>

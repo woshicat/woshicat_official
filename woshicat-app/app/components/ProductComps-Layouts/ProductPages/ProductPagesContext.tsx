@@ -24,7 +24,9 @@ export const ProductPagesProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   return (
     <ProductPagesContext.Provider value={{ images, setImages, showImages, setShowImages, index, setIndex }}>
+      <div className='w-full h-fit'>
       {children}
+      </div>
     </ProductPagesContext.Provider>
   );
 }

@@ -15,7 +15,6 @@ const Footer = () => {
     const [clicked, setClicked] = useState<boolean>(false);
     const [openPref, setOpenPref] = useState<boolean>(false);
     const [features, setFeatures] = useState<boolean>(false);
-    //const [newsletterPopUp, setNewsletterPopUp] = useState<boolean | null>(null);
     const { consent } = useMetaPixel();
     const { darkMode } = DarkMode();
     const { setCurrentLink } = useCart();

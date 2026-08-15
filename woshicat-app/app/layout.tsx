@@ -49,7 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </ToggleProvider>
         </CartProvider>
           <UserConsent />
-        <TransitionSlide />
+        {/* <TransitionSlide /> */}
         </DarkModeProvider>
         </PixelProvider>
       </body>

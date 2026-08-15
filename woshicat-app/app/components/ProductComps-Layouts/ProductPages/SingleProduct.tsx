@@ -55,7 +55,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                         variantAvailable.set(variant.title, variant.quantity)
                     });
                 }
-                
+               
             } catch (error) {
                 console.error('Something went wrong!', error);
                 setError(error);
@@ -148,7 +148,8 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
         const itemColorOnly = item.variants.find(
             (variant: any) => variant.title === `${selectedColor}`
         )
-        console.log(itemColorOnly)
+        //console.log(itemColorOnly)
+
         return itemColorOnly ? itemColorOnly.id : null;
 
     },[selectedColor]);
@@ -215,7 +216,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
 
 
 // --------------------------------------------------------------------------------------------------------------------------
-    if (pageLoad) {
+    if (pageLoad || !item) {
         return (
         <>
         <div className="relative w-screen h-screen overflow-hidden flex justify-center items-center">
@@ -229,11 +230,6 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
     if (error) {
         notFound();
     }
-
-    if (!item || !item.images) {
-        return <div className='flex justify-center items-center h-screen'></div>;
-    }
-
 // --------------------------------------------------------------------------------------------------------------------------
 
 // --------------------------------------------------------------------------------------------------------------------------
@@ -265,7 +261,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                             <ProductCarousel images={item.images} video={item.video ? item.video : undefined}>
                                 {item.images.map((image: {url: string, altText: string, width: number, height: number}, index: number) => (
                                     <div key={index} 
-                                        className={`w-full h-full aspect-4/5 flex justify-center items-center relative`}
+                                        className={`overflow-hidden w-full h-full`}
                                         >
                                         <img
                                             src={image.url}
@@ -282,7 +278,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                         
                                     </div>
                                 ))}
-                                {item.video !== undefined && item.video.map((vid: any, index: number) => (
+                                {item.video && item.video.map((vid: any, index: number) => (
                                     <section
                                         key={index}
                                         className={`overflow-hidden w-full h-full`}>
@@ -380,7 +376,8 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                                 onClick={
                                                     () => {
                                                         handleColorSelection(variant.color)
-                                                        }
+                            
+                                                    }
                                                 }
                                                 disabled={variant.quantity <= 0}
                                             >  

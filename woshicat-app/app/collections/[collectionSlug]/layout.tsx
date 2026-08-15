@@ -1,6 +1,5 @@
 'use client';
 import { Suspense } from "react";
-import TransitionSlide from "@/app/components/transitions-navigation/transitionWipe";
 import { DarkMode } from "@/app/components/toggles/Dark_Mode/darkModeContext";
 import Loader from "@/app/components/transitions-navigation/LoadingScreen";
 
@@ -18,7 +17,6 @@ export default function ApparelLayout({
         >
           {children}
         </Suspense>
-        <TransitionSlide />
       </section>
     )
 }
