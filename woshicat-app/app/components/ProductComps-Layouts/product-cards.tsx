@@ -63,7 +63,7 @@ const ProductCards = () => {
   };
 
   useEffect(() => {
-    if (scrollPos > 65 && hasNextPage === true) getNextPage();
+    if (scrollPos > 70 && hasNextPage) getNextPage();
     return () => {};
   }, [scrollPos]);
   
@@ -145,7 +145,7 @@ const ProductCards = () => {
         />
       </div> : 
       <div 
-        className={`grid grid-cols-2 md:grid-cols-3 w-full md:w-[90vw] mx-auto lg:grid-cols-5 gap-1 fade-in ${!loading ? 'show' : ''}`}
+        className={`grid grid-cols-2 md:grid-cols-3 w-full md:w-[90vw] mx-auto lg:grid-cols-6 gap-1 fade-in ${!loading ? 'show' : ''}`}
       >
         {/* Render your products here using the 'products' state */}
         {products.filter(product => {
@@ -188,7 +188,7 @@ const ProductCards = () => {
               </div>
               </Link>
             </div>
-            <div className={`flex flex-col w-full p-2 text-xs gap-1 ${!product.available ? `${darkMode ? "dark-text" : 'light-text'} opacity-75` : `${darkMode ? "dark-text" : "light-text"}`}`}>
+            <div className={`z-100 flex flex-col w-full p-2 text-xs gap-1 ${!product.available ? `${darkMode ? "dark-text bg-stone-800/60" : 'light-text bg-white/60'} opacity-75` : `${darkMode ? 'dark-text bg-stone-800/60' : "light-text bg-white/60"}`}`}>
               <div className="lg:text-sm text-start">{product.name}</div>
               <div className="text-start">{currFormat.format(Number(product.price))}</div>
             </div>

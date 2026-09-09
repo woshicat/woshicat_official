@@ -47,7 +47,7 @@ const CollectionListing: React.FC<DisplayProps> = ({ addClass }) => {
       )}
       
       { !loading && !error && (
-        <ScrollingCarousel addClass="" numPerSlide={3} mobileSlide={1}>
+        <ScrollingCarousel addClass="" numPerSlide={4} mobileSlide={1}>
           { collectionList.map((collection) => (
               <section className={`mx-auto px-0.5 ${addClass}`} key={collection.handle} onClick={() => setCurrentLink(`/collections/${collection.handle}`)}>
                 <Square

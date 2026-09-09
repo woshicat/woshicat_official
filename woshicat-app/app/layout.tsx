@@ -32,7 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       
-      <body className={`${lato.className} w-full mx-auto`}>
+      <body className={`${lato.className} w-full mx-auto relative`}>
         <PixelProvider>
         <DarkModeProvider>
         <CartProvider>

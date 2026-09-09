@@ -54,7 +54,7 @@ const Collections = () => {
             />
           </div>
         </div>
-        <div className="w-full lg:w-[90vw] mx-auto flex relative">
+        <div className="w-full mx-auto flex relative">
           {/* Begin section */}
             <div className="relative w-full mx-auto flex">
               <CollectionListing addClass="w-full h-full"/>

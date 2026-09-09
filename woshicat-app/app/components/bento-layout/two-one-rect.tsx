@@ -15,7 +15,7 @@ const TwoOneRect: React.FC<TwoOneRectProps> = ({ children, link, collectionName 
 
     return (
         <>
-        <div className="sticky top-1/8 button-hover relative col-span-8 lg:col-span-5 overflow-hidden rounded-lg h-[65vh] w-full">
+        <div className="sticky top-0 button-hover relative col-span-8 lg:col-span-6 overflow-hidden rounded-lg h-[100vh] w-full">
           <Link href={link} className="w-full">
             <div className="w-full h-full flex justify-center items-center ">
               {children}

@@ -195,10 +195,10 @@ const Home = () => {
         </section>
 
         {/* Featured Collection Header */}
-        <div className={`relative w-full lg:w-[90vw] col-span-9 mx-auto gap-2 mb-2 text-5xl font-normal flex flex-col`}>
+        <div className={`relative w-full col-span-9 mx-auto gap-2 mb-2 text-5xl font-normal flex flex-col`}>
           {/* Featured Collection Display */}
           <div className={`relative w-full grid grid-cols-8 mb-10 mx-auto rounded-lg gap-1 p-0.5 ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'}`}>
-            <h3 className="ps-2 w-full text-3xl sticky top-[50px] col-span-8">{`Shop Featured ฅ^•ﻌ•^ฅ`}</h3>
+            <h3 className="ps-2 w-full text-3xl col-span-8">{`Shop Featured ฅ^•ﻌ•^ฅ`}</h3>
             {featured[0] ? (
               <>
                 <TwoOneRect
@@ -218,7 +218,7 @@ const Home = () => {
                 <Loader />
               </div>
             )}
-          <div className={`rounded-[12px] relative col-span-8 rounded-[8px] lg:col-span-3 h-full overflow-hidden max-lg:pt-2 flex items-center grid grid-cols-2 gap-1 ${featuredItems ? "opacity-100" : "hidden"} ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'}`}>
+          <div className={`relative col-span-8 rounded-[8px] lg:col-span-2 h-full overflow-hidden max-lg:pt-2 flex items-center grid grid-cols-2 gap-1 ${featuredItems ? "opacity-100" : "hidden"} ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'}`}>
             {featuredItems && featuredItems.map((product, index: number) => (
               <div className="col-span-1 flex flex-col h-full rounded-[8px] overflow-hidden" key={index}>
                 <FadeInImage key={product.handle}>
@@ -261,7 +261,7 @@ const Home = () => {
       </div>
 
         {/* Collection Carousel Display */}
-        <div className={`w-full lg:w-[90vw] col-span-9 mx-auto mb-15`}>
+        <div className={`w-full col-span-9 mx-auto mb-15`}>
           {/* Rest of the Collections */}
           <Link href="/collections" className="w-full text-3xl font-normal ps-1 mb-2">
             {`Yoyo's Collection List`}
