@@ -56,7 +56,7 @@ export const FAQ = [
     },
     { 
         q: 'What happens if my package is lost or stolen?',
-        a: 'If you believe your package is lost or stolen, please contact our customer service team. We will work with you and the shipping carrier to resolve the issue. We suggest contacting your neighbors and checking the surrounding area around your residence. If you are unable to find it, please contact your local post office. We are not able to contact your post office on your behalf. If these actions do not resolve your issue, please email the customer service team at [help@woshicat.com]. You can also respond to your order confirmation email from [shop@woshicat.com].',
+        a: `If you believe your package is lost or stolen, please contact our customer service team. We suggest contacting your neighbors and checking the surrounding area around your residence. If you're unable to find it, please contact your local post office. We are not able to contact the post office on your behalf. If you still have an issue with your package, please email the customer service team at [help@woshicat.com] or [shop@woshicat.com].`,
         link: 'lost-items'
     },
     { 
