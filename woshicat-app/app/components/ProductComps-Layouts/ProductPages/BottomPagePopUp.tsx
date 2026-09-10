@@ -38,7 +38,7 @@ const BottomPagePopUp: React.FC<Popup> = ({ children }) => {
 
     return (
         <>
-        <div className={`sticky bottom-5 w-full flex justify-center items-center  transition-all duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+        <div className={`max-lg:hidden m-2 sticky bottom-5 w-full flex justify-center lg:justify-start items-center  transition-all duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
             <section className={`bg-stone-300/70 backdrop-blur-md z-2000 w-full lg:w-1/2 flex justify-center items-center rounded-[12px] h-fit`}>
                 {children}
             </section>
