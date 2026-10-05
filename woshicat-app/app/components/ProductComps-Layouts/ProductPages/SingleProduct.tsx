@@ -546,7 +546,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                 </div>
                 
                 {/* Product Recommendations */}
-                {/* <div className={`h-fit w-full text-lg mx-auto flex items-start mt-12 mb-3 px-1 ${darkMode ? 'dark-text' : 'light-text'}`}>
+                <div className={`h-fit w-full text-lg mx-auto flex items-start mt-12 mb-3 px-1 ${darkMode ? 'dark-text' : 'light-text'}`}>
                     <div className="w-full text-xl lg:text-3xl font-normal">
                         {`Yoyo thinks you'll also like: `}
                     </div>
@@ -590,7 +590,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                     ))}
                     </ScrollingCarousel>
                 </div>
-                </FadeInImage> */}
+                </FadeInImage>
             </div>
             <BottomPagePopUp>
                 <div className='flex flex-col justify-center w-full'>

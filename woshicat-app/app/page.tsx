@@ -273,7 +273,7 @@ const Home = () => {
         
         {/* Product Showcase */}
         <div className={`relative w-full col-span-9 mb-10 mx-auto flex flex-col justify-center items-center`}>
-          <div className="relative w-full lg:w-[90%] h-fit mb-2 mx-auto">
+          <div className="relative w-full h-fit mb-2 mx-auto">
             <Link href="/collections" className="flex w-full text-3xl font-normal ps-1">
               {`Benji's Styling Inspo`}
             </Link>
