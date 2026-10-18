@@ -16,7 +16,7 @@ const colors = new Map([
     ['Yoyo', '#516497'],
     ['Benji-yaki', '#F89870'],
     ['Yoyo-sicle', '#516497'],
-    ['Yoyo-cone', '#516497']
+    ['Yoyo-cone', '#10A4D5']
 ]);
 
 export default colors;

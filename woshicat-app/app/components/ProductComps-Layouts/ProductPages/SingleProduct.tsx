@@ -16,7 +16,7 @@ import MainProductDescription from '../components/main-product-description';
 import VideoComponent from '../components/VideoComponent';
 import { DarkMode } from '../../toggles/Dark_Mode/darkModeContext';
 import { useProductPages } from './ProductPagesContext';
-import BottomPagePopUp from './BottomPagePopUp';
+// import BottomPagePopUp from './BottomPagePopUp';
 
 interface Handle {
     handle: string
@@ -33,7 +33,7 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
     const [selectedSize, setSelectedSize] = useState<string | null>(null);
     const [recommendations, setRecommendations] = useState<any[]>([]);
     const { darkMode } = DarkMode();
-    const { setImages, setIndex, setShowImages } = useProductPages();
+    const { setImages, setIndex, setShowImages, index } = useProductPages();
     
     const colors: Set<string> = new Set();
     const sizes: Set<string> = new Set();
@@ -260,9 +260,9 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                             {/* Render product details */}
                             {/* Add a carousel for images inside current div */}
                             <ProductCarousel images={item.images} video={item.video ? item.video : undefined}>
-                                {item.images.map((image: {url: string, altText: string, width: number, height: number}, index: number) => (
-                                    <div key={index} 
-                                        className={`overflow-hidden w-full h-full`}
+                                {item.images.map((image: {url: string, altText: string, width: number, height: number}, i: number) => (
+                                    <div key={i} 
+                                        className={`relative overflow-hidden w-full h-full`}
                                         >
                                         <img
                                             src={image.url}
@@ -279,9 +279,9 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                         
                                     </div>
                                 ))}
-                                {item.video && item.video.map((vid: any, index: number) => (
+                                {item.video && item.video.map((vid: any, i: number) => (
                                     <section
-                                        key={index}
+                                        key={i}
                                         className={`overflow-hidden w-full h-full`}>
                                         <Suspense fallback={<p className='h-full w-full flex justify-center items-center text-center'>Loading video...</p>}>
                                     
@@ -303,8 +303,8 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                         {/* Large screen size and up */}
                         <div className='relative col-span-4 rounded-lg overflow-hidden max-lg:hidden grid grid-cols-2 flex justify-center items-center'>
                             {/* Render product details */}
-                            {item.images.map((image: {url: string, altText: string, width: number, height: number}, index: number) => (
-                                <div key={index} className={`w-full h-full ${image.height > image.width ? 'aspect-4/5' : 'aspect-8/5' } flex justify-center items-center relative`}>
+                            {item.images.map((image: {url: string, altText: string, width: number, height: number}, i: number) => (
+                                <div key={i} className={`w-full h-full ${image.height > image.width ? 'aspect-4/5' : 'aspect-8/5' } flex justify-center items-center relative`}>
                                     <img
                                         src={image.url}
                                         alt={image.altText || `Image of the ${item.title}`}
@@ -327,9 +327,9 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
                                 
                             ))}
                             {item.video && (
-                                item.video.map((vid: any, index: number) => (
+                                item.video.map((vid: any, i: number) => (
                                     <section
-                                        key={index}
+                                        key={i}
                                         className={`overflow-hidden w-full h-full ${(vid.width > vid.height) ? "aspect-10/7" : "aspect-5/6"}`}>
                                         <Suspense fallback={<p className='h-full w-full flex justify-center items-center text-center'>Loading video...</p>}>
                                             

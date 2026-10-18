@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useProductPages } from "../ProductComps-Layouts/ProductPages/ProductPagesContext";
 
 interface VideoComponentProps {
     url: string,
@@ -22,6 +23,7 @@ const ProductCarousel: React.FC<CarouselProps> = ({ children, images, video }) =
     const childRef = useRef<HTMLDivElement | null>(null);
     const [childCount, setChildCount] = useState<number>(0);
     const [touchPosition, setTouchPosition] = useState<any>(null);
+    const { setIndex } = useProductPages();
 
     useEffect(() => {
         window.addEventListener("touchstart", handleTouchStart, { passive: false });
@@ -73,16 +75,20 @@ const ProductCarousel: React.FC<CarouselProps> = ({ children, images, video }) =
     const next = () => {
         if (childRef.current && currIndex < (childCount - 1)) {
             setCurrIndex(currIndex + 1);
+            setIndex(currIndex + 1);
         } else {
             setCurrIndex(0);
+            setIndex(0);
         }; 
     };
 
     const prev = () => {
         if (currIndex > 0) {
             setCurrIndex(currIndex - 1);
+            setIndex (currIndex - 1);
         } else {
-            setCurrIndex(childCount - 1)
+            setCurrIndex(childCount - 1);
+            setIndex(childCount - 1);
         };
         
     };
