@@ -10,7 +10,7 @@ interface ShopButtonProps {
 const ShopNowButton:React.FC<ShopButtonProps> = ({ title, classAdd }) => {
     return (
         <button className="shop-item-button h-fit w-fit flex justify-center items-center rounded-[8px] mt-2 z-1">
-            <p className={`${classAdd ? classAdd : 'text-lg p-1 border-2 border-white rounded-[8px] w-full font-normal'}`}>{title ? `${title}` : 'Shop Now'}</p>
+            <p className={`${classAdd ? classAdd : 'text-sm p-1.5 border-2 border-white rounded-[8px] w-full font-lighter'}`}>{title ? `${title}` : 'Shop Now'}</p>
         </button>
     )
 }

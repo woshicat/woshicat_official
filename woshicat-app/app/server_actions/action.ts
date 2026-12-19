@@ -16,7 +16,8 @@ import {
   getCheckoutQuery,
   productRecommendationsQuery,
   featuredCollectionItems,
-  searchQuery
+  searchQuery,
+  getCartDiscountQuery
 } from './queries';
 
 const shopify_domain = process.env.SHOPIFY_STORE_DOMAIN;
@@ -512,7 +513,38 @@ export async function addToCart(
   }
 }
 
+export async function getCartDiscounts() {
+  const cartID = (await cookies()).get('cartID');
+  if (!cartID || !(await validateCart())) {
+    console.log('Cart not found. Yoyo would like you to add an item first...');
+    return {
+      discount: 0,
+      title: ""
+    }
+  }
+  const getCartDiscountValue = getCartDiscountQuery(cartID.value);
+  const { data, errors } = await client.request(getCartDiscountValue);
+  if (data) {
+    const discounts = data.cart.discountApplications.map((line: {title: string, value: {percentage: number}}) => {
+      return {
+        discount: (100 - line.value.percentage) / 100,
+        title: line.title
+      }
+    });
+    return discounts[0]
+  } else if (!data) {
+    return {
+      discount: 0,
+      title: ""
+    }
+  } else {
+    console.log('could not get cart discount, check errors: ');
+    throw errors?.graphQLErrors;
+  }
+}
+
 // get cart function. calls shopify storefront api through GraphQl query
+
 export async function getCart() {
   const cartID = (await cookies()).get('cartID');
   if (!cartID || !(await validateCart())) {

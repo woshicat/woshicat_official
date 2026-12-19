@@ -18,28 +18,64 @@ const FeaturedPhotos:React.FC<FeaturedType> = ({ folder, auto }) => {
   const [loading, setLoading] = useState<boolean>(true);
   
   useEffect(() => {
-    setLoading(true);
-    const fetchImages = async () => {
+    let cancelled = false;
+    const date = Date.now() / 1000;
+    const normalize = (r: any) => ({
+      secure_url: r.secure_url,
+      public_id: r.public_id,
+      width: r.width,
+      height: r.height,
+      d_name: r.d_name ?? r.display_name,
+      quality: 90,
+    });
+
+    const readCache = () => {
       try {
-        const response = await getImagesCloudinary(folder);
-        if (response.length > 0) {
-          setPhotos(response);
-        } else {
-          setError('Failed to fetch images');
+        const lastObtained = Number(localStorage.getItem("photos-max-age"));
+        if (lastObtained < date) {
+          localStorage.removeItem("featured-photos");
+          return null;
         }
-      } catch (error) {
-          console.error('Something went wrong!');
-          setError(error);
-      } finally {
-        setLoading(false);
-        console.log("Photos loaded.")
+        const cached = localStorage.getItem("featured-photos");
+        return cached ? JSON.parse(cached).map(normalize) : null;
+      } catch {
+        localStorage.removeItem("featured-photos");
+        return null;
       }
     };
-    fetchImages();
 
-    return () => {};
-  }, [folder])
-  
+    const load = async () => {
+      const cached = readCache();
+      if (cached?.length) {
+        setPhotos(cached);
+        setLoading(false);
+        console.log("cached photos obtained")
+        return; // skip the network call; remove this to revalidate in the background
+      }
+
+      setLoading(true);
+      try {
+        if (cancelled) return;
+        console.log("photos retrieved")
+        const response = await getImagesCloudinary(folder);
+        if (response.length > 0) {
+          const photos = response.map(normalize);
+          setPhotos(photos);
+          localStorage.setItem("featured-photos", JSON.stringify(photos));
+          localStorage.setItem("photos-max-age", (date + 604800).toString())
+        } else {
+          setError("Failed to fetch images");
+        }
+      } catch (e) {
+        if (!cancelled) setError(e);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    load();
+    return () => { cancelled = true; };
+  }, [folder]);
 
   if (error) {
     return <div className='flex h-32 w-full justify-center items-center'>{"Oops! Something happened on our end!"}</div>;
@@ -56,7 +92,7 @@ const FeaturedPhotos:React.FC<FeaturedType> = ({ folder, auto }) => {
                   <ScrollingCarousel addClass="" numPerSlide={5} mobileSlide={2} autoPlay={auto!}>
                   {photos.map((image: any, index: number) => {
                       return (
-                        <div className={`relative flex justify-center items-center w-full mx-auto aspect-4/5`} key={index}>
+                        <div className={`relative flex justify-center items-center w-full mx-auto aspect-9/10`} key={index}>
                             <Image 
                               src={image.secure_url}
                               alt={image.altText || 'images of prosperity/seredipity apparel and models'} 

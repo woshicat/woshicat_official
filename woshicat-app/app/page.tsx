@@ -9,10 +9,9 @@ import { featuredProductsHelper, getFeaturedCollectionHelper } from "./server_ac
 import AutoCarousel from "./components/carousels/autoCarousel";
 import Loader from "./components/transitions-navigation/LoadingScreen";
 import FadeInImage from "./components/transitions-navigation/FadeInImages";
-// import Notice from "./components/messageUpdates/websiteNotice";
 import FeaturedPhotos from "./components/ProductComps-Layouts/featured-cards";
-// import VideoHero from "./components/ProductComps-Layouts/videoHero"; work in progress
 import { DarkMode } from "./components/toggles/Dark_Mode/darkModeContext";
+import TransitionSlide from "./components/transitions-navigation/transitionWipe";
 
 const Home = () => {
   const [featured, setFeatured] = useState<any[]>([]);
@@ -52,13 +51,46 @@ const Home = () => {
   return (
     <>
     <main className="relative flex justify-center w-full grid grid-cols-9">
-      {/* Promotion Graphic Popup, need to figure out better way to flag. manual for now. */}
-      {/* <Notice /> */}
 
       {/* Top of website */}
       <div className={`relative col-span-9 sticky top-0 transition transition-all duration-800 ease-in-out`}
       >
         <AutoCarousel>
+          {/* Winter 2026/27 Sale */}
+          <div className="flex relative justify-center items-end h-screen w-screen">
+            <Image
+                src="https://cdn.shopify.com/s/files/1/0901/4794/6795/files/Winter_Animation_Woshi_v2.gif?v=1797393825"
+                alt="Yoyo winter snow-yo-man"
+                width={4000}
+                height={1}
+                className={`object-cover w-full h-full`}
+                unoptimized={true}
+            />
+            <Link className="button-hover flex flex-col items-center justify-center absolute bottom-0 left-0 text-white w-full h-full p-12" href="/collections">
+              <div className="w-full lg:w-3/4 h-full flex flex-col justify-center items-center text-2xl text-center lg:text-6xl font-bold z-100 gap-2 pointer-events-none mx-auto">
+                <section className="w-full flex justify-center items-center gap-6">
+                  <div className="flex justify-center items-center overflow-hidden">
+                    <Image 
+                      src="/logo/Logo Red Version Clean.png"
+                      alt="WoShi Cat Seal Logo in white"
+                      width={120}
+                      height={1}
+                      className="object-contain brightness-0 invert"
+                    />
+                  </div>
+                  <div className="text-center z-[-1]">
+                    <p className="mb-2 max-md:text-2xl">{`WoShi WINTER SALE!`}</p>
+                    <p className="text-lg">{`20% off your order | applied at checkout!!!`}</p>
+                    <p className="text-base">{`ฅ^•ﻌ•^ฅ ฅ^•ﻌ•^ฅ ฅ^•ﻌ•^ฅ`}</p>
+                  </div>
+                </section>
+              </div>
+              <div className="z-100 h-20 flex items-end justify-center font-bold mb-20">
+                <ShopNowButton />
+              </div>
+              <div className="absolute bottom-0 left-0 w-screen h-full bg-black/60 hover:bg-black/30 transition duration-300 flex justify-center items-center" />
+            </Link>
+          </div>
           {/* Taiji - Fall 2025 */}
           <div className="flex relative justify-center items-center h-screen w-screen">
             <video className={`object-cover h-full w-full z-[-1]`}
@@ -160,7 +192,7 @@ const Home = () => {
           <div className="w-full flex justify-start overflow-hidden">
             <Image
               src={'/media/corner-bright.png'}
-              width={120}
+              width={150}
               height={1}
               alt="Chinese style corner frame decoration/design"
               className={``}
@@ -186,7 +218,7 @@ const Home = () => {
           <div className="w-full flex justify-end">
             <Image
               src={'/media/corner-bright.png'}
-              width={120}
+              width={150}
               height={1}
               alt="Chinese style corner frame decoration/design"
               className={`rotate-180`}
@@ -206,9 +238,9 @@ const Home = () => {
                 collectionName={`${featured[0].title}`}
                 >
                   <Image 
-                    className="object-cover w-full h-full" 
+                    className="object-cover object-[50%_40%] w-full h-full" 
                     src={featured[0].imgSrc} 
-                    alt={featured[0].imgAlt || 'Photo of featured collection'} 
+                    alt={featured[0].imgAlt ? featured[0].imgAlt : 'Photo of featured collection'} 
                     fill={true}
                   />
                 </TwoOneRect>
@@ -218,7 +250,7 @@ const Home = () => {
                 <Loader />
               </div>
             )}
-          <div className={`relative col-span-8 rounded-[8px] lg:col-span-2 h-full overflow-hidden max-lg:pt-2 flex items-center grid grid-cols-2 gap-1 ${featuredItems ? "opacity-100" : "hidden"} ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'}`}>
+          <div className={`relative col-span-8 rounded-[8px] lg:col-span-3 h-full overflow-hidden max-lg:pt-2 flex items-center grid grid-cols-3 gap-1 ${featuredItems ? "opacity-100" : "hidden"} ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'}`}>
             {featuredItems && featuredItems.map((product, index: number) => (
               <div className="col-span-1 flex flex-col h-full rounded-[8px] overflow-hidden" key={index}>
                 <FadeInImage key={product.handle}>
@@ -282,6 +314,7 @@ const Home = () => {
         </div>
       </div>
     </main>
+    <TransitionSlide />
     </>
   );
 }

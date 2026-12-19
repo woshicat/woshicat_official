@@ -236,10 +236,10 @@ const SingleProductCard: React.FC<Handle> = ({ handle }) => {
 // --------------------------------------------------------------------------------------------------------------------------
     return (
         <>
-        <div className={`relative sticky top-0 flex justify-center items-center h-[57vh] w-screen fade-in rounded-b-[8px] overflow-hidden ${!pageLoad ? 'show' : ''}`}>
+        <div className={`relative sticky top-0 flex justify-center items-center h-[80vh] w-screen fade-in rounded-b-[8px] overflow-hidden ${!pageLoad ? 'show' : ''}`}>
             {/* Insert hero image for each product.*/}
             <div className='absolute w-full h-full bg-black/65 z-100 flex items-center justify-center'>
-                <h1 className='text-[#FAF9F6] text-4xl lg:text-7xl mt-[70px]'>{item.title}</h1>
+                <h1 className='text-[#FAF9F6] text-2xl lg:text-4xl'>{item.title}</h1>
             </div>
             <Image 
                 src={item.images[2] ? item.images[2].url : item.images[0].url}

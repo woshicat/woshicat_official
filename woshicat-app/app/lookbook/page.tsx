@@ -18,9 +18,6 @@ const LookbookHome = () => {
             link={'/lookbook/taiji-2025'}
             classExtra='h-full'
           />
-          {/* <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" className='max-lg:hidden slant z-100 right-0 translate-y-10'>
-            <polygon fill={`${darkMode ? "#1c1917" : "#e7e5e4"}`} points="0,100 100,0 100,100"/>
-          </svg> */}
         </div>
         <div className='relative absolute right-0 w-full lg:w-1/2 h-fit flex justify-center items-center overflow-hidden rounded-r-lg'>
           <LookBookCover 

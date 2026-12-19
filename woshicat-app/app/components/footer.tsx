@@ -88,7 +88,15 @@ const Footer = () => {
             </div>
         </div>
 
-        <footer className={`rounded-[8px] pt-20 relative w-screen grid-cols-8 ${darkMode ? "bg-stone-700/95" : "bg-stone-300/80"} text-base text-black transition transition-all duration-300 h-fit`}>
+        <footer className={`rounded-[8px] relative w-screen grid-cols-8 ${darkMode ? "bg-stone-700/95" : "bg-stone-300/80"} text-base text-black transition transition-all duration-300 h-fit`}>
+            <div className="bg-transparent col-span-8 w-full flex justify-center items-center">
+                <Image src={"https://cdn.shopify.com/s/files/1/0901/4794/6795/files/Poppy_Emblems_v2.png?v=1797456099"}
+                    alt={"Poppies design to represent Benji and his multi-faceted personality"}
+                    width={250}
+                    height={1}
+                    className="w-fit"
+                />
+            </div>
             <div className="col-span-8 p-4 flex flex-col items-center justify-center">
                 {/* Email subscription list! */}
                 <div className={`flex w-fit justify-center items-center min-h-fit pt-8 ${darkMode ? "text-white" : ""}`} id="newsletter">
@@ -96,6 +104,7 @@ const Footer = () => {
                 </div>
                 <div className="border-t border-stone-400"/>
                 {/* Social Media */}
+                
                 <div className={`flex text-sm justify-center items-center ${darkMode ? "invert text-stone-200" : "text-stone-400"}`}>
                     {/* Instagram */}
                     <div className="text-center rounded-md hover:text-stone-900 transition duration-300 p-2">
@@ -159,7 +168,7 @@ const Footer = () => {
             </div>
             
             <div className={`mt-4 text-sm text-center w-full flex self-end items-center justify-center col-span-8 text-stone-400`}>
-                {`WoShi Cat, LLC - 2026`}
+                {`WoShi Cat, LLC - 2027`}
             </div>
         </footer>
         </>

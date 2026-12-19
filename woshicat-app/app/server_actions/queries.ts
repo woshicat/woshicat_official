@@ -363,7 +363,7 @@ export const createCartMutation = (productVariantID: string, quantity: number) =
           cart {
             id
             createdAt
-            updatedAt 
+            updatedAt
           }
         }
       }
@@ -412,6 +412,27 @@ export const addLineItemQuery = (lines: string, cartID: string) => {
               subtotalAmount {
                 amount
                 currencyCode
+              }
+            }
+          }
+        }
+      }
+    `
+  )
+}
+
+export const getCartDiscountQuery = (cartID: string) => {
+  return (
+    `
+      query {
+        cart(id: "${cartID}"){
+          discountApplications {
+            ... on CartAutomaticDiscountApplication {
+              title
+              value {
+                ... on PricingPercentageValue {
+                  percentage
+                }
               }
             }
           }

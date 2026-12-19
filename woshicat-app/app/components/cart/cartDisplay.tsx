@@ -1,5 +1,4 @@
 'use client';
-
 // import { motion } from "framer-motion"; 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
@@ -14,7 +13,7 @@ import { DarkMode } from "../toggles/Dark_Mode/darkModeContext";
 
 
 const CartShow = () => {
-    const { cartOpen, setCartOpen, cartItemsLoading, cartItems, cartTotal, setCartTotal, progress, setCurrentLink } = useCart();
+    const { cartOpen, setCartOpen, cartItemsLoading, cartItems, cartTotal, setCartTotal, progress, setCurrentLink, discount } = useCart();
     const { checkoutClick, setCheckoutClick } = useMetaPixel();
     const cartContainerRef = useRef<HTMLDivElement>(null);
     const { darkMode } = DarkMode();
@@ -38,7 +37,11 @@ const CartShow = () => {
         return () => { console.log("unmount / cleanup") };
     }, [cartItems])
 
-    
+    const play = () => {
+        const audio = new Audio("/media/audio/bell-metro-gate-entrance-sound.mp3");
+        audio.play();
+    }
+
     const checkout = async () => {
         const checkoutUrl: string | null = await FinalCheckout();
         if (checkoutUrl) {
@@ -47,10 +50,15 @@ const CartShow = () => {
         };
 
         if (checkoutUrl && cartItems.length > 0) {
-            setCurrentLink('/');
-            window.location.href = checkoutUrl;
+            play();
+            setTimeout(() => {
+                setCurrentLink('/');
+                window.location.href = checkoutUrl;
+            }, 2100);
+            
+            
         } else {
-            console.log("Cart, not cart. Noodles, not noodles...")
+            console.log("Cart, not cart. Noodles, not noodles...");
             return;
         };
     };
@@ -108,7 +116,7 @@ const CartShow = () => {
             
             {/* Cart Modal (Always Rendered) */}
             <div
-                className={`relative z-[3002] cart-container overscroll-none overflow-hidden rounded-l-[12px] bg-stone-900 ${cartOpen ? 'open-cart' : ''} `}
+                className={`relative z-[3002] cart-container overscroll-none overflow-hidden rounded-md bg-stone-900 ${cartOpen ? 'open-cart' : ''} `}
                 onClick={(e) => e.stopPropagation()}
                 ref={cartContainerRef}
             >
@@ -126,7 +134,7 @@ const CartShow = () => {
                     <span className={`rounded-full absolute bottom-0 left-5 h-[0.5px] ${!darkMode ? 'bg-black/40' : 'bg-stone-200/40'} w-[95%]`} />
                 </div>
                 
-                <div className={`w-full h-4/5 flex flex-col justify-start px-2 touch-pan-y overflow-auto ${cartItems.length <= 3 ? "overflow-y-none" : "overflow-y-scroll"} overscroll-contain ${darkMode ? 'text-stone-200 bg-stone-900/95' : 'bg-white/95'}`}>
+                <div className={`w-full h-4/5 flex flex-col justify-start px-2 touch-pan-y overflow-auto ${cartItems.length <= 3 ? "overflow-y-none" : "overflow-y-scroll"} overscroll-contain ${darkMode ? 'text-stone-200 bg-stone-900' : 'bg-white'}`}>
                 {cartItems.length > 0 ? (
                     <div className="w-full h-full rounded-[8px]">
                         {cartItems.map((item: any, i) => {
@@ -177,21 +185,27 @@ const CartShow = () => {
                 }
                     
                 </div>
-                <div className={`h-fit flex flex-col w-full sticky bottom-0 rounded-t-[8px] p-2 ${darkMode ? 'bg-white/20 text-stone-200' : 'bg-stone-200/75'}`}>
+                <div className={`h-fit flex flex-col w-full sticky bottom-0 rounded-t-[8px] p-2 ${darkMode ? ' bg-stone-700 text-stone-200' : 'bg-stone-200'}`}>
                     <div className="h-full flex flex-col w-full justify-end items-center p-2 gap-1">
-                        <div className="w-full flex justify-end items-center text-xl me-2">
-                            <p className={`text-xl transition duration-300 ${cartItemsLoading ? 'opacity-30' : ''}`}>{`Subtotal: ${currFormat.format(Number(cartTotal))}`}</p>
+                        <h3 className="ms-auto underline underline-offset-5">{discount.title}</h3>
+                        <div className="w-full flex justify-end items-center text-xl me-2 gap-1">
+                            <p className={`text-lg transition duration-300 ${cartItemsLoading ? 'opacity-30' : ''}`}>{`Subtotal: `}</p>
+                            <p className={`text-lg transition duration-300 ${cartItemsLoading ? 'opacity-30' : ''} ${discount.discount > 0 ? "line-through decoration-[#CD000A] decoration-2" : ""}`}>{`${currFormat.format(Number(cartTotal))}`}</p>
+                            {discount.discount > 0 && (
+                                <>
+                                    <p className={`text-lg transition duration-300 ${cartItemsLoading ? 'opacity-30' : ''}`}>{`${currFormat.format(Number(cartTotal * discount.discount))}`}</p>
+                                </>
+                            )}
                         </div>
                         <div className="w-full flex flex-col items-center justify-end gap-4">
-                            <button onClick={checkout} disabled={cartItems.length <= 0} className={`overflow-hidden relative px-4 py-2 h-12 font-thin rounded-full w-full ${cartItems.length <= 0 ? `bg-black/10` : 'bg-black/60 hover:bg-black transition duration-200'} ${darkMode ? 'dark-text' : 'text-stone-100'}`}>
+                            <button onClick={checkout} disabled={cartItems.length <= 0} className={`overflow-hidden relative px-4 py-2 h-12 font-thin rounded-lg w-full ${cartItems.length <= 0 ? `bg-[#516497]/10` : 'bg-[#516497]/60 hover:bg-[#516497] transition duration-200'} text-stone-100`}>
                                 <p className="z-1 absolute left-0 top-0 h-full w-full text-center flex items-center justify-center">Checkout</p>
-                                {/* <span className="absolute bottom-0 left-0 w-full h-full checkout-hover"/> */}
                             </button>
                         </div>
                     </div>
                     <div className="rounded-lg h-16 px-2 w-full flex flex-col items-end justify-center gap-2">
                         <div className="w-full flex justify-end">
-                            <p className={`${progress < 100 ? '' : 'hidden'}`}>{`You're ${currFormat.format(75 - Number(cartTotal))} away from free shipping!`}
+                            <p className={`${progress < 100 ? '' : 'hidden'}`}>{`You're ${currFormat.format(75 - Number(cartTotal*(discount.discount > 0 ? discount.discount : 1)))} away from free shipping!`}
                             </p>
                             <p className={`${progress >= 100 ? '' : 'hidden'}`}>{`Free shipping for your order!`}
                             </p>

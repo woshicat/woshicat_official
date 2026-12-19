@@ -16,9 +16,8 @@ interface CloudinaryImage {
 }
 
 export async function getImagesCloudinary(folder: string): Promise<CloudinaryImage[]> {
-
-    try {
-
+    
+  try {
         const resources = await cloudinary.api.resources_by_asset_folder(`${folder}`, {max_results: 35, })
         
         const cloudinaryPass: CloudinaryImage[] = resources.resources.map((resource: any) => {

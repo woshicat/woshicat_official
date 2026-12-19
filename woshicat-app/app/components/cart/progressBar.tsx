@@ -22,7 +22,7 @@ const ProgressBar: React.FC = () => {
     return (
         <>
         <div 
-            className={`h-full bg-[#CD000A] rounded-full transition-all duration-300 ease-in-out`} 
+            className={`h-full bg-[#516497] rounded-full transition-all duration-300 ease-in-out`} 
             style={{ width: `${progress}%`}}
             role="progressbar"
         />

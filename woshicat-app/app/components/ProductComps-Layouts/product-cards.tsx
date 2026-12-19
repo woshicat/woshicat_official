@@ -188,7 +188,7 @@ const ProductCards = () => {
               </div>
               </Link>
             </div>
-            <div className={`z-100 flex flex-col w-full p-2 text-xs gap-1 ${!product.available ? `${darkMode ? "dark-text bg-stone-800/60" : 'light-text bg-white/60'} opacity-75` : `${darkMode ? 'dark-text bg-stone-800/60' : "light-text bg-white/60"}`}`}>
+            <div className={`z-100 flex flex-col w-full h-full p-2 text-xs gap-1 ${!product.available ? `${darkMode ? "dark-text bg-stone-800/60" : 'light-text bg-white/60'} opacity-75` : `${darkMode ? 'dark-text bg-stone-800/60' : "light-text bg-white/60"}`}`}>
               <div className="lg:text-sm text-start">{product.name}</div>
               <div className="text-start">{currFormat.format(Number(product.price))}</div>
             </div>

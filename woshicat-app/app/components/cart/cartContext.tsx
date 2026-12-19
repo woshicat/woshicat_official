@@ -2,7 +2,7 @@
 
 // cartContext.tsx
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { getCart } from '@/app/server_actions/action';
+import { getCart, getCartDiscounts } from '@/app/server_actions/action';
 import colors from '../colors';
 import { usePathname } from 'next/navigation';
 
@@ -26,6 +26,8 @@ interface CartContextType {
   setCurrentItem: React.Dispatch<React.SetStateAction<{'name': string, 'quantity': number} | null>>;
   currentLink: string;
   setCurrentLink: React.Dispatch<React.SetStateAction<string>>;
+  discount: {discount: number, title: string};
+  setDiscount: React.Dispatch<React.SetStateAction<{discount: number, title: string}>>;
 }
 
 interface CartItems {
@@ -36,7 +38,8 @@ interface CartItems {
   inventoryAvailable: number,
   imageUrl: string,
   imageAlt: string,
-  price: number
+  price: number,
+  discount: {discount: number, title: string}
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -53,6 +56,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const colorList = colors;
   const pathname = usePathname();
   const [currentLink, setCurrentLink] = useState<string>('');
+  const [discount, setDiscount] = useState<{discount: number, title: string}>({discount: 0, title: ""});
   
   useEffect(() => {
     setCurrentLink(pathname);
@@ -63,7 +67,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const fetchCartItems = async () => {
         setCartItemsLoading(true);
         const items: CartItems[] = await getCart();
+        const value: {discount: number, title: string} = await getCartDiscounts();
         setCart(items);
+        if (value) setDiscount(value);
         setCartItemsLoading(false);
         setCartUpdated(false); // Reset cartUpdated after fetching
     };
@@ -84,7 +90,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
 
   return (
-    <CartContext.Provider value={{ cartOpen, setCartOpen, cartUpdated, setCartUpdated, cartItems, setCart, cartItemsLoading, setCartItemsLoading, cartTotal, setCartTotal, progress, setProgress, colorList, itemAdded, setItemAdded, currentItem, setCurrentItem, currentLink, setCurrentLink }}>
+    <CartContext.Provider value={{ cartOpen, setCartOpen, cartUpdated, setCartUpdated, cartItems, setCart, cartItemsLoading, setCartItemsLoading, cartTotal, setCartTotal, progress, setProgress, colorList, itemAdded, setItemAdded, currentItem, setCurrentItem, currentLink, setCurrentLink, discount, setDiscount }}>
       {children}
     </CartContext.Provider>
   );

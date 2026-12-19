@@ -99,7 +99,7 @@ const CollectionCards: React.FC<CollectionType> = ({ collectionHandle }) => {
 
   return (
     <>
-    <div className="flex justify-center items-center w-full h-fit relative overflow-hidden mb-8 absolute top-0 sticky rounded-b-lg">
+    <div className="flex justify-center items-center w-full h-fit relative overflow-hidden absolute top-0 sticky rounded-b-lg">
       <CoverHeader
         src={products[0].collectionImg} 
         alt={products[0].collectionAlt}
@@ -107,7 +107,7 @@ const CollectionCards: React.FC<CollectionType> = ({ collectionHandle }) => {
         additional="w-full h-full"
       />
     </div>
-    <section id="products" className={`w-full min-h-[100vh] h-fit relative ${darkMode ? 'bg-stone-900/95 dark-text' : 'light-text bg-white/95'}`}>
+    <section id="products" className={`w-full min-h-[100vh] h-fit rounded-t-lg relative ${darkMode ? 'bg-stone-900/95 dark-text' : 'light-text bg-white/95'}`}>
       <div className={`pt-4 relative grid grid-cols-2 w-full md:w-[90vw] mx-1 mx-auto lg:grid-cols-6 gap-1 fade-in ${!loading ? 'show' : ''} `}>
         {products.map((product) => (
           // Render each product item
@@ -138,7 +138,7 @@ const CollectionCards: React.FC<CollectionType> = ({ collectionHandle }) => {
               </div>
               </Link>
             </div>
-            <div className={`z-100 flex flex-col w-full p-2 text-xs gap-1 ${!product.available ? `${darkMode ? 'text-stone-400 bg-stone-800/60' : "text-stone-600 bg-white/60"}` : `${darkMode ? 'dark-text bg-stone-800/60' : "light-text bg-white/60"}`}`}>
+            <div className={`z-100 flex flex-col w-full h-full p-2 text-xs gap-1 ${!product.available ? `${darkMode ? 'text-stone-400 bg-stone-800/60' : "text-stone-600 bg-white/60"}` : `${darkMode ? 'dark-text bg-stone-800/60' : "light-text bg-white/60"}`}`}>
               <div className="lg:text-sm text-start">{product.title}</div>
               <div className="text-start">{currFormat.format(product.price)}</div>
             </div>

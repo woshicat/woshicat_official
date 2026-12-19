@@ -125,7 +125,7 @@ const AutoCarousel: React.FC<CarouselProps> = ({ children }) => {
                         </>
                     }
                 </button>
-                <button className={`max-sm:hidden absolute left-0 h-3/4 z-100 p-2 rounded-md opacity-30 hover:opacity-100 transition duration-300`} onClick={prev} aria-description="previous slide button" disabled={childCount <= 1}>
+                <button className={`max-sm:scale-[0.5] absolute left-0 h-3/4 z-100 p-2 rounded-md opacity-30 hover:opacity-100 transition duration-300`} onClick={prev} aria-description="previous slide button" disabled={childCount <= 1}>
                     <Image src={'/icons/caret-left-solid-white.svg'} alt={'left arrow'} width={25} height={1}/>
                 </button>
                 <div
@@ -139,7 +139,7 @@ const AutoCarousel: React.FC<CarouselProps> = ({ children }) => {
                     >
                     {children}
                 </div>
-                <button className={`max-sm:hidden absolute h-3/4 right-0 z-100 rounded-md p-2 opacity-30 hover:opacity-100 transition duration-350`} onClick={next} aria-description="next slide button" disabled={childCount <= 1}>
+                <button className={`max-sm:scale-[0.5] absolute h-3/4 right-0 z-100 rounded-md p-2 opacity-30 hover:opacity-100 transition duration-350`} onClick={next} aria-description="next slide button" disabled={childCount <= 1}>
                     <Image src={'/icons/caret-right-solid-white.svg'} alt={'right arrow'} width={25} height={1}/>
                 </button>
             </div>

@@ -1,5 +1,4 @@
 'use client';
-import React from "react";
 import Image from "next/image";
 import CoverHeader from "../components/ProductComps-Layouts/components/heroImageInsert";
 import ProductCards from "../components/ProductComps-Layouts/product-cards";
@@ -14,10 +13,10 @@ const Collections = () => {
     <main className={`w-full flex flex-col relative ${darkMode ? 'bg-stone-900/95 dark-text' : 'light-text bg-white/95'}`}>
       <div className="relative w-full h-fit overflow-hidden absolute top-0 sticky">
         <CoverHeader
-          src={'https://cdn.shopify.com/s/files/1/0901/4794/6795/files/shopify_cd_2025-094.jpg?v=1759774433'} 
-          alt={'models sitting at skate park watching you (?)'}
+          src={'https://cdn.shopify.com/s/files/1/0901/4794/6795/files/Winter_Animation_Woshi_v2.gif?v=1797393825'} 
+          alt={'Yoyo sno-yo-man gif with a snowy city scene next to a bus stop awning'}
           header={'Collections'}
-          additional="object-cover object-[50%_35%]"
+          additional="object-cover object-[50%_50%]"
         />
         
       </div>
@@ -26,7 +25,7 @@ const Collections = () => {
           <div className="absolute left-0 top-0 w-full flex justify-start">
             <Image
               src={'/media/corner-bright.png'}
-              width={120}
+              width={150}
               height={1}
               alt="Chinese style corner frame decoration/design"
               className=""
@@ -47,7 +46,7 @@ const Collections = () => {
           <div className="absolute bottom-0 right-0 w-full flex justify-end">
             <Image
               src={'/media/corner-bright.png'}
-              width={120}
+              width={150}
               height={1}
               alt="Chinese style corner frame decoration/design"
               className="rotate-180"

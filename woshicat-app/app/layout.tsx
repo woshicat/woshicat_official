@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import "./globals.css";
-import { Lato } from 'next/font/google';
+import { Lato, Noto_Sans_JP } from 'next/font/google';
 import Header from "./components/header";
 import Footer from "./components/footer";
-import TransitionSlide from "./components/transitions-navigation/transitionWipe";
 import { CartProvider } from "./components/cart/cartContext";
 import { ToggleProvider } from "./components/toggles/toggleContext";
 import SmoothScroll from "./components/toggles/SmoothScroll";
@@ -15,6 +15,11 @@ import { DarkModeProvider } from "./components/toggles/Dark_Mode/darkModeContext
 
 const lato = Lato({
   weight: ['300', '400', '700'],
+  subsets: ['latin-ext']
+})
+
+const noto_sans_jp = Noto_Sans_JP({
+  weight: ['100', '200', '300', '400'],
   subsets: ['latin-ext']
 })
 
@@ -32,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       
-      <body className={`${lato.className} w-full mx-auto relative`}>
+      <body className={`${noto_sans_jp.className} w-full mx-auto relative`}>
         <PixelProvider>
         <DarkModeProvider>
         <CartProvider>
@@ -49,7 +54,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </ToggleProvider>
         </CartProvider>
           <UserConsent />
-        {/* <TransitionSlide /> */}
         </DarkModeProvider>
         </PixelProvider>
       </body>
