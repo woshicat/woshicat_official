@@ -72,18 +72,15 @@ const Footer = () => {
         <div className={`z-[3000] fixed inset-0 w-screen h-screen flex flex-col justify-center items-center text-start text-black transition-all duration-350 ${features ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
             <div className={`fixed inset-0 z-[-1] w-full h-full bg-black/50 ${features ? "opacity-100" : "opacity-0 pointer-events-none"}`} onClick={() => {setFeatures(false)}} />
             <div className={`flex flex-col w-fit lg:w-96 h-fit p-5 items-start justify-center gap-4 bg-white rounded-sm relative`}>
-                <p className="text-sm">{`Experimental Website Features: `}</p>
+                <p className="text-sm">{`Additional Website Features: `}</p>
                 <button className="absolute top-0 right-0 m-2 text-black/65 hover:text-black" onClick={() => {setFeatures(false)}}>close</button>
                 <div className="flex w-fit gap-4">
                     <SmoothScrollToggleButton />
-                    <p className="text-xs">{`Experimental: Smooth Scroll [ Desktop Only ]`}</p>
+                    <p className="text-xs">{`Experimental: Smooth Scroll [Desktop Only]`}</p>
                 </div>
                 <div className="flex w-fit gap-4 testing-feature-hover relative">
                     <DarkModeToggle />
-                    <p className="text-xs">{`Experimental: Dark Mode - `}{darkMode ? 'ON' : 'OFF'}</p>
-                </div>
-                <div className="bg-white/95 notice-feature absolute w-full h-fit p-2 rounded-[8px] left-0 -bottom-15">
-                    <div className="w-full text-xs">{`Dark Mode is an experimental feature. Please be understanding of any visual issues that may occur. Thanks!`}</div>
+                    <p className="text-xs">{`Dark Mode - `}{darkMode ? 'ON' : 'OFF'}</p>
                 </div>
             </div>
         </div>
@@ -163,7 +160,7 @@ const Footer = () => {
                     Privacy Preferences
                 </button>
                 <button id="button" className="link-button" onClick={() => { setFeatures(true) }}>
-                    Experimental Features
+                    Additional Features
                 </button>
             </div>
             

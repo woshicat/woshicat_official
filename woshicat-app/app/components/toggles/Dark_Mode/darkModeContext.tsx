@@ -1,4 +1,5 @@
 'use client';
+import { col } from 'framer-motion/client';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 interface DarkModeType {
@@ -12,20 +13,20 @@ export const DarkModeProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [darkMode, setDarkMode] = useState<boolean>(false);
 
   const userColorPref = () => {
-    if (!window) return;
-    console.log(window.matchMedia('(prefers-color-scheme: dark)'));
-    return window.matchMedia('(prefers-color-scheme: dark)');
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+      setDarkMode(event.matches ? true : false);
+    });
   };
 
   useEffect(() => {
-    const userDisplay = localStorage.getItem('dark-mode');
-    
-    if (userDisplay === 'true' && userColorPref()) {
-        setDarkMode(true);
-    } 
-
-    return () => {};
-
+    userColorPref();
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) setDarkMode(true);
+    return () => {
+      window.matchMedia('(prefers-color-scheme: dark)').removeEventListener('change', event => {
+      setDarkMode(event.matches ? true : false);
+      // use newColorScheme
+    });
+    };
   }, []);
 
   return (
