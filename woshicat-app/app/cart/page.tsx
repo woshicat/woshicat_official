@@ -1,15 +1,13 @@
 'use client';
-import React, {useEffect} from "react";
+import { useEffect } from "react";
 import MobileCart from "../components/cart/MobileCart";
 import { useCart } from "../components/cart/cartContext";
-import { FinalCheckout } from "@/app/server_actions/action";
-import ProgressBar from "../components/cart/progressBar";
 import Image from "next/image";
 import { DarkMode } from "../components/toggles/Dark_Mode/darkModeContext";
 
 
 const CartPage = () => {
-  const { cartItemsLoading, cartItems, cartTotal, setCartTotal, progress } = useCart();
+  const { cartItems, setCartTotal } = useCart();
   const { darkMode } = DarkMode();
 
     useEffect(() => {

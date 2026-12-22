@@ -11,7 +11,7 @@ import { FinalCheckout } from "@/app/server_actions/action";
 import ProgressBar from "./progressBar";
 
 const MobileCart = () => {
-    const { cartItemsLoading, cartItems, cartOpen, cartTotal, setCartTotal, progress } = useCart();
+    const { cartItemsLoading, cartItems, cartTotal, setCartTotal, progress } = useCart();
     const cartContainerRef = useRef<HTMLDivElement>(null);
     const { darkMode } = DarkMode();
     const { checkoutClick, setCheckoutClick } = useMetaPixel();

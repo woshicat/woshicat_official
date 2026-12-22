@@ -179,29 +179,16 @@ const CartShow = () => {
                         ) : ( 
                         <>
                         <div className={`relative w-full h-full flex flex-col justify-center items-center text-center ${darkMode ? 'text-stone-200' : 'bg-white'}`}>
-                            <div className={`relative w-full flex flex-col justify-center items-center mx-auto rounded-lg gap-2 p-2 ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'}`}>
-                                <p className="w-full text-sm col-span-8">{`Your cart is empty o( ・∇・)o`}</p>
-                                {featuredCollection[0] ? (
-                                <>
-                                    <Square
-                                    link={`/collections/${featuredCollection[0].handle}`}
-                                    collectionName={`${featuredCollection[0].title}`}
-                                    shopNow={true}
-                                    >
-                                    <Image 
-                                        className="object-cover object-[50%_40%] w-full h-full" 
-                                        src={featuredCollection[0].imgSrc} 
-                                        alt={featuredCollection[0].imgAlt ? featuredCollection[0].imgAlt : 'Photo of featured collection'} 
-                                        fill={true}
-                                    />
-                                    </Square>
-                                </>
-                                ) : (
-                                <div className="object-contain relative col-span-8 lg:col-span-5 w-full overflow-hidden flex justify-center items-center">
-                                    <Loader />
-                                </div>
-                                )}
-                                <p className="w-full text-sm col-span-8">{`ฅ^•ﻌ•^ฅ Shop our featured collection while you're here ฅ^•ﻌ•^ฅ`}</p>
+                            <div className={`relative w-full h-fit flex flex-col justify-center items-center mx-auto rounded-lg gap-2 ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'} overflow-hidden`}>
+                                <p className="w-full text-sm">{`o( ・∇・)o`}</p>
+                                <p className="w-full text-sm">{`Your cart is empty`}</p>
+                                <Image 
+                                    src={'/media/graphics/Yoyo Single Shot.png'}
+                                    alt={'Yoyo is jumping for a laser point on the webpage...'}
+                                    width={100}
+                                    height={1}
+                                    className="translate-y-5 hover:translate-y-0 transition duration-300 ease"
+                                />
                             </div>
                         </div>
                         </> 
