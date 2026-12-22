@@ -7,6 +7,7 @@ import ProgressBar from "../components/cart/progressBar";
 import Image from "next/image";
 import { DarkMode } from "../components/toggles/Dark_Mode/darkModeContext";
 
+
 const CartPage = () => {
   const { cartItemsLoading, cartItems, cartTotal, setCartTotal, progress } = useCart();
   const { darkMode } = DarkMode();
