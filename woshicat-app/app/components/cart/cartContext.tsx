@@ -2,7 +2,7 @@
 
 // cartContext.tsx
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { getCart, getCartDiscounts } from '@/app/server_actions/action';
+import { getCart, getCartDiscounts, getFeaturedCollectionHelper, featuredProductsHelper } from '@/app/server_actions/action';
 import colors from '../colors';
 import { usePathname } from 'next/navigation';
 
@@ -28,6 +28,8 @@ interface CartContextType {
   setCurrentLink: React.Dispatch<React.SetStateAction<string>>;
   discount: {discount: number, title: string};
   setDiscount: React.Dispatch<React.SetStateAction<{discount: number, title: string}>>;
+  featuredCollection: any[];
+  featuredItems: any[];
 }
 
 interface CartItems {
@@ -57,11 +59,37 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const pathname = usePathname();
   const [currentLink, setCurrentLink] = useState<string>('');
   const [discount, setDiscount] = useState<{discount: number, title: string}>({discount: 0, title: ""});
+  const [featuredCollection, setFeaturedCollection] = useState<any[]>([]);
+  const [featuredItems, setFeaturedItems] = useState<any[]>([]);
   
   useEffect(() => {
     setCurrentLink(pathname);
     return () => {};
   }, [pathname])
+  
+  useEffect(() => {
+    const getFeaturedProducts = async (handle: string) => {
+      const featuredItems = await featuredProductsHelper(handle);
+      if (featuredItems) {
+        setFeaturedItems(featuredItems);
+      } else {
+        console.log(`couldn't get products from the featured collection...`)
+      }
+    }
+    
+    const getFeaturedCollection = async () => {
+      const featuredCollection = await getFeaturedCollectionHelper();
+      if (featuredCollection[0]) {
+        setFeaturedCollection(featuredCollection);
+        getFeaturedProducts((featuredCollection[0] as any).handle);
+      } else {
+        console.log(`couldn't get featured collection...`);
+      }
+    }
+    
+    getFeaturedCollection();
+    return () => { console.log("unmount / cleanup") };
+  }, [])
 
   useEffect(() => {
     const fetchCartItems = async () => {
@@ -79,6 +107,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => { console.log("unmount / cleanup") };
   }, [cartUpdated]);
 
+  
+  
   useEffect(() => {
     const setBodyOverflow = () => {
       document.body.classList.toggle('overflow-hidden');
@@ -90,7 +120,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
 
   return (
-    <CartContext.Provider value={{ cartOpen, setCartOpen, cartUpdated, setCartUpdated, cartItems, setCart, cartItemsLoading, setCartItemsLoading, cartTotal, setCartTotal, progress, setProgress, colorList, itemAdded, setItemAdded, currentItem, setCurrentItem, currentLink, setCurrentLink, discount, setDiscount }}>
+    <CartContext.Provider value={{ cartOpen, setCartOpen, cartUpdated, setCartUpdated, cartItems, setCart, cartItemsLoading, setCartItemsLoading, cartTotal, setCartTotal, progress, setProgress, colorList, itemAdded, setItemAdded, currentItem, setCurrentItem, currentLink, setCurrentLink, discount, setDiscount, featuredCollection, featuredItems }}>
       {children}
     </CartContext.Provider>
   );

@@ -10,10 +10,11 @@ import { FinalCheckout } from "@/app/server_actions/action";
 import { useMetaPixel } from "../MetaPixel/PixelContext";
 import Image from "next/image";
 import { DarkMode } from "../toggles/Dark_Mode/darkModeContext";
+import Square from "../bento-layout/square";
 
 
 const CartShow = () => {
-    const { cartOpen, setCartOpen, cartItemsLoading, cartItems, cartTotal, setCartTotal, progress, setCurrentLink, discount } = useCart();
+    const { cartOpen, setCartOpen, cartItemsLoading, cartItems, cartTotal, setCartTotal, progress, setCurrentLink, discount, featuredCollection } = useCart();
     const { checkoutClick, setCheckoutClick } = useMetaPixel();
     const cartContainerRef = useRef<HTMLDivElement>(null);
     const { darkMode } = DarkMode();
@@ -177,8 +178,31 @@ const CartShow = () => {
                         </div>
                         ) : ( 
                         <>
-                        <div className={`gap-2 absolute top-0 right-0 bottom-0 w-full h-full flex flex-col justify-center items-center z-[-1] text-center ${darkMode ? 'bg-stone-900 text-stone-200' : 'bg-white'}`}>
-                            <p className={`scale-[1.5] ${darkMode ? 'bg-stone-900 text-stone-200' : 'bg-white'}`}>{`o( ・∇・)o`}</p>
+                        <div className={`relative w-full h-full flex flex-col justify-center items-center text-center ${darkMode ? 'text-stone-200' : 'bg-white'}`}>
+                            <div className={`relative w-full flex flex-col justify-center items-center mx-auto rounded-lg gap-2 p-2 ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'}`}>
+                                <p className="w-full text-sm col-span-8">{`Your cart is empty o( ・∇・)o`}</p>
+                                {featuredCollection[0] ? (
+                                <>
+                                    <Square
+                                    link={`/collections/${featuredCollection[0].handle}`}
+                                    collectionName={`${featuredCollection[0].title}`}
+                                    shopNow={true}
+                                    >
+                                    <Image 
+                                        className="object-cover object-[50%_40%] w-full h-full" 
+                                        src={featuredCollection[0].imgSrc} 
+                                        alt={featuredCollection[0].imgAlt ? featuredCollection[0].imgAlt : 'Photo of featured collection'} 
+                                        fill={true}
+                                    />
+                                    </Square>
+                                </>
+                                ) : (
+                                <div className="object-contain relative col-span-8 lg:col-span-5 w-full overflow-hidden flex justify-center items-center">
+                                    <Loader />
+                                </div>
+                                )}
+                                <p className="w-full text-sm col-span-8">{`ฅ^•ﻌ•^ฅ Shop our featured collection while you're here ฅ^•ﻌ•^ฅ`}</p>
+                            </div>
                         </div>
                         </> 
                     )
@@ -190,7 +214,7 @@ const CartShow = () => {
                         <h3 className="ms-auto underline underline-offset-5">{discount.title}</h3>
                         <div className="w-full flex justify-end items-center text-xl me-2 gap-1">
                             <p className={`text-lg transition duration-300 ${cartItemsLoading ? 'opacity-30' : ''}`}>{`Subtotal: `}</p>
-                            <p className={`text-lg transition duration-300 ${cartItemsLoading ? 'opacity-30' : ''} ${discount.discount > 0 ? "line-through decoration-[#CD000A] decoration-2" : ""}`}>{`${currFormat.format(Number(cartTotal))}`}</p>
+                            <p className={`text-lg transition duration-300 ${cartItemsLoading ? 'opacity-30' : ''} ${(discount.discount > 0 && cartItems.length > 0) ? "line-through decoration-[#CD000A] decoration-2" : ""}`}>{`${currFormat.format(Number(cartTotal))}`}</p>
                             {discount.discount > 0 && (
                                 <>
                                     <p className={`text-lg transition duration-300 ${cartItemsLoading ? 'opacity-30' : ''}`}>{`${currFormat.format(Number(cartTotal * discount.discount))}`}</p>

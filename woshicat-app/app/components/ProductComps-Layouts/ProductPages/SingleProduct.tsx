@@ -16,7 +16,6 @@ import MainProductDescription from '../components/main-product-description';
 import VideoComponent from '../components/VideoComponent';
 import { DarkMode } from '../../toggles/Dark_Mode/darkModeContext';
 import { useProductPages } from './ProductPagesContext';
-// import BottomPagePopUp from './BottomPagePopUp';
 
 interface Handle {
     handle: string

@@ -1,52 +1,25 @@
 'use client';
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import TwoOneRect from "./components/bento-layout/two-one-rect";
 import ShopNowButton from "./components/ShopNowButton";
 import CollectionListing from "./components/collection-listings/collectionListing";
-import { featuredProductsHelper, getFeaturedCollectionHelper } from "./server_actions/action";
 import AutoCarousel from "./components/carousels/autoCarousel";
 import Loader from "./components/transitions-navigation/LoadingScreen";
 import FadeInImage from "./components/transitions-navigation/FadeInImages";
 import FeaturedPhotos from "./components/ProductComps-Layouts/featured-cards";
 import { DarkMode } from "./components/toggles/Dark_Mode/darkModeContext";
 import TransitionSlide from "./components/transitions-navigation/transitionWipe";
+import { useCart } from "./components/cart/cartContext";
 
 const Home = () => {
-  const [featured, setFeatured] = useState<any[]>([]);
-  const [featuredItems, setFeaturedItems] = useState<any[]>([]);
+  const { featuredCollection, featuredItems } = useCart();
   const { darkMode } = DarkMode();
 
   const currFormat = new Intl.NumberFormat('default', {
     style: 'currency',
     currency: 'USD',
   });
-  
-  useEffect(() => {
-    const getFeaturedProducts = async (handle: string) => {
-      const featuredProducts = await featuredProductsHelper(handle);
-      if (featuredProducts) {
-        setFeaturedItems(featuredProducts);
-        //console.log(featuredProducts);
-      } else {
-        console.log(`couldn't get products from the featured collection...`)
-      }
-    }
-    
-    const getFeaturedCollection = async () => {
-      const featuredCollection = await getFeaturedCollectionHelper();
-      if (featuredCollection[0]) {
-        setFeatured(featuredCollection);
-        getFeaturedProducts((featuredCollection[0] as any).handle);
-      } else {
-        console.log(`couldn't get featured collection...`);
-      }
-    }
-    
-    getFeaturedCollection();
-    return () => { console.log("unmount / cleanup") };
-  }, [])
 
   return (
     <>
@@ -231,16 +204,16 @@ const Home = () => {
           {/* Featured Collection Display */}
           <div className={`relative w-full grid grid-cols-8 mb-10 mx-auto rounded-lg gap-1 p-0.5 ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'}`}>
             <h3 className="ps-2 w-full text-3xl col-span-8">{`Shop Featured ฅ^•ﻌ•^ฅ`}</h3>
-            {featured[0] ? (
+            {featuredCollection[0] ? (
               <>
                 <TwoOneRect
-                link={`/collections/${featured[0].handle}`}
-                collectionName={`${featured[0].title}`}
+                link={`/collections/${featuredCollection[0].handle}`}
+                collectionName={`${featuredCollection[0].title}`}
                 >
                   <Image 
                     className="object-cover object-[50%_40%] w-full h-full" 
-                    src={featured[0].imgSrc} 
-                    alt={featured[0].imgAlt ? featured[0].imgAlt : 'Photo of featured collection'} 
+                    src={featuredCollection[0].imgSrc} 
+                    alt={featuredCollection[0].imgAlt ? featuredCollection[0].imgAlt : 'Photo of featured collection'} 
                     fill={true}
                   />
                 </TwoOneRect>
