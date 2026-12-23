@@ -10,7 +10,7 @@ import { FinalCheckout } from "@/app/server_actions/action";
 import { useMetaPixel } from "../MetaPixel/PixelContext";
 import Image from "next/image";
 import { DarkMode } from "../toggles/Dark_Mode/darkModeContext";
-
+ 
 
 const CartShow = () => {
     const { cartOpen, setCartOpen, cartItemsLoading, cartItems, cartTotal, setCartTotal, progress, setCurrentLink, discount } = useCart();
