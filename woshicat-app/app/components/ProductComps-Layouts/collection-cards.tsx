@@ -8,6 +8,7 @@ import CoverHeader from './components/heroImageInsert';
 import { notFound } from 'next/navigation';
 import Loader from '../transitions-navigation/LoadingScreen';
 import { DarkMode } from '../toggles/Dark_Mode/darkModeContext';
+import Image from 'next/image';
 
 interface CollectionType {
     collectionHandle: string | any
@@ -108,6 +109,22 @@ const CollectionCards: React.FC<CollectionType> = ({ collectionHandle }) => {
       />
     </div>
     <section id="products" className={`w-full min-h-[100vh] h-fit rounded-t-lg relative ${darkMode ? 'bg-stone-900/95 dark-text' : 'light-text bg-white/95'}`}>
+      <div className="w-full flex justify-center">
+        <Image
+          src={'/media/corner-bright.png'}
+          width={120}
+          height={1}
+          alt="Chinese style corner frame decoration/design"
+          className="me-auto"
+        />
+        <Image
+          src={'/media/corner-bright.png'}
+          width={120}
+          height={1}
+          alt="Chinese style corner frame decoration/design"
+          className="ms-auto rotate-90"
+        />
+      </div>
       <div className={`pt-4 relative grid grid-cols-2 w-full md:w-[90vw] mx-1 mx-auto lg:grid-cols-6 gap-1 fade-in ${!loading ? 'show' : ''} `}>
         {products.map((product) => (
           // Render each product item
@@ -145,6 +162,22 @@ const CollectionCards: React.FC<CollectionType> = ({ collectionHandle }) => {
           </div>
         </FadeInImage>
         ))}
+      </div>
+      <div className=" w-full flex justify-center">
+        <Image
+          src={'/media/corner-bright.png'}
+          width={120}
+          height={1}
+          alt="Chinese style corner frame decoration/design"
+          className="rotate-270 me-auto"
+        />
+        <Image
+          src={'/media/corner-bright.png'}
+          width={120}
+          height={1}
+          alt="Chinese style corner frame decoration/design"
+          className="rotate-180 ms-auto"
+        />
       </div>
     </section>
     </>
