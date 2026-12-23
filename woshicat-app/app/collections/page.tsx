@@ -21,42 +21,49 @@ const Collections = () => {
         
       </div>
       <div className={`w-full mx-auto col-span-9 flex flex-col relative absolute top-0 rounded-lg ${darkMode ? 'bg-stone-900/95 dark-text' : 'light-text bg-white/95'}`}> 
-        <div className="relative w-full mx-auto flex flex-col mb-2">
-          <div className="absolute left-0 top-0 w-full flex justify-start">
+        <div className="relative w-full mx-auto flex flex-col">
+          <div className="w-full flex justify-center">
             <Image
               src={'/media/corner-bright.png'}
-              width={150}
+              width={120}
               height={1}
               alt="Chinese style corner frame decoration/design"
-              className=""
+              className="me-auto"
+            />
+            <Image
+              src={'/media/corner-bright.png'}
+              width={120}
+              height={1}
+              alt="Chinese style corner frame decoration/design"
+              className="ms-auto rotate-90"
             />
           </div>
-          <div className="col-span-9 md:text-xl flex justify-center items-center text-center px-20 my-8">
-            <div className="w-full flex max-md:flex-col justify-center items-center md:gap-2">
-              <Image 
-                src={'/media/stickers/Desk Yoyo Sticker.png'}
-                alt={'Yoyo the cat smiling slightly'}
-                width={350}
-                height={1}
-                className="pointer-events-none"
-              />
-              <h2 className="text-xl lg:text-2xl">{`Designed in-house. Yoyo's happy you're here!`}</h2>
+          <div className="col-span-9 flex justify-center items-center text-center w-9/10 mx-auto">
+            <div className="relative w-full mx-auto flex">
+              <CollectionListing addClass="w-full h-full"/>
             </div>
           </div>
-          <div className="absolute bottom-0 right-0 w-full flex justify-end">
+          <div className=" w-full flex justify-center">
             <Image
               src={'/media/corner-bright.png'}
-              width={150}
+              width={120}
               height={1}
               alt="Chinese style corner frame decoration/design"
-              className="rotate-180"
+              className="rotate-270 me-auto"
+            />
+            <Image
+              src={'/media/corner-bright.png'}
+              width={120}
+              height={1}
+              alt="Chinese style corner frame decoration/design"
+              className="rotate-180 ms-auto"
             />
           </div>
         </div>
         <div className="w-full mx-auto flex relative">
           {/* Begin section */}
             <div className="relative w-full mx-auto flex">
-              <CollectionListing addClass="w-full h-full"/>
+              {/* <CollectionListing addClass="w-full h-full"/> */}
             </div>
           {/* End section */}
         </div>

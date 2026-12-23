@@ -75,7 +75,7 @@ const FeaturedPhotos:React.FC<FeaturedType> = ({ folder, auto }) => {
 
     load();
     return () => { cancelled = true; };
-  }, [folder]);
+  }, []);
 
   if (error) {
     return <div className='flex h-32 w-full justify-center items-center'>{"Oops! Something happened on our end!"}</div>;

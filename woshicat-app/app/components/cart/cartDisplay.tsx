@@ -10,7 +10,6 @@ import { FinalCheckout } from "@/app/server_actions/action";
 import { useMetaPixel } from "../MetaPixel/PixelContext";
 import Image from "next/image";
 import { DarkMode } from "../toggles/Dark_Mode/darkModeContext";
- 
 
 const CartShow = () => {
     const { cartOpen, setCartOpen, cartItemsLoading, cartItems, cartTotal, setCartTotal, progress, setCurrentLink, discount } = useCart();
@@ -178,12 +177,12 @@ const CartShow = () => {
                         ) : ( 
                         <>
                         <div className={`relative w-full h-full flex flex-col justify-center items-center text-center ${darkMode ? 'text-stone-200' : 'bg-white'}`}>
-                            <div className={`relative w-full h-fit flex flex-col justify-center items-center mx-auto rounded-lg gap-2 ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'} overflow-hidden`}>
+                            <div className={`border-5 border-stone-700 pt-10 relative w-1/2 h-fit flex flex-col justify-center items-center mx-auto rounded-4xl gap-2 ${darkMode ? 'bg-stone-900/95 lg:bg-transparent' : 'bg-white/95 lg:bg-transparent'} overflow-hidden`}>
                                 <p className="w-full text-sm">{`o( ・∇・)o`}</p>
                                 <p className="w-full text-sm">{`Your cart is empty`}</p>
                                 <Image 
                                     src={'/media/graphics/Yoyo Single Shot.png'}
-                                    alt={'Yoyo is jumping for a laser point on the webpage...'}
+                                    alt={'Yoyo is jumping on the webpage...'}
                                     width={100}
                                     height={1}
                                     className="translate-y-5 hover:translate-y-0 transition duration-300 ease"

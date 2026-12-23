@@ -159,13 +159,13 @@ const Home = () => {
         </AutoCarousel>
       </div>
       
-      <div className={`relative flex flex-col w-full mx-auto col-span-9 rounded-lg ${darkMode ? 'dark-text bg-stone-900/95' : 'light-text bg-white/95'}`}>
+      <div className={`relative flex flex-col w-full mx-auto col-span-9 rounded-lg gap-6 ${darkMode ? 'dark-text bg-stone-900/95' : 'light-text bg-white/95'}`}>
         {/* Mid page Yoyo inspiration */}
         <section className="relative flex flex-col w-full mx-auto mb-4">
           <div className="w-full flex justify-start overflow-hidden">
             <Image
               src={'/media/corner-bright.png'}
-              width={150}
+              width={120}
               height={1}
               alt="Chinese style corner frame decoration/design"
               className={``}
@@ -191,7 +191,7 @@ const Home = () => {
           <div className="w-full flex justify-end">
             <Image
               src={'/media/corner-bright.png'}
-              width={150}
+              width={120}
               height={1}
               alt="Chinese style corner frame decoration/design"
               className={`rotate-180`}
@@ -268,12 +268,57 @@ const Home = () => {
         {/* Collection Carousel Display */}
         <div className={`w-full col-span-9 mx-auto mb-15`}>
           {/* Rest of the Collections */}
-          <Link href="/collections" className="w-full text-3xl font-normal ps-1 mb-2">
-            {`Yoyo's Collection List`}
-          </Link>  
-          <div className="relative w-full mx-auto flex">
-              <CollectionListing addClass="w-full h-full"/>
+          
+          <div className="relative w-full mx-auto flex flex-col mt-10">
+          <div className="relative w-full flex justify-center">
+            <Image
+              src={'/media/corner-bright.png'}
+              width={120}
+              height={1}
+              alt="Chinese style corner frame decoration/design"
+              className="me-auto object-contain"
+            />
+            <Link href="/collections" className="w-fit text-3xl font-normal mx-auto text-center flex items-start justify-center relative">
+              <Image
+                src={'/media/cat_pngs/Suffocation_YOYO.png'}
+                width={1000}
+                height={1}
+                alt="Yoyo"
+                className="absolute bottom-0 -left-50 object-contain w-full"
+              />
+              <h3 className="">{`Yoyo's Collection List`}</h3>
+            </Link>  
+            <Image
+              src={'/media/corner-bright.png'}
+              width={120}
+              height={1}
+              alt="Chinese style corner frame decoration/design"
+              className="ms-auto rotate-90 object-contain"
+            />
+            
           </div>
+          <div className="col-span-9 flex justify-center items-center text-center w-9/10 mx-auto">
+            <div className="relative w-full mx-auto flex">
+              <CollectionListing addClass="w-full h-full"/>
+            </div>
+          </div>
+          <div className=" w-full flex justify-center">
+            <Image
+              src={'/media/corner-bright.png'}
+              width={120}
+              height={1}
+              alt="Chinese style corner frame decoration/design"
+              className="rotate-270 me-auto"
+            />
+            <Image
+              src={'/media/corner-bright.png'}
+              width={120}
+              height={1}
+              alt="Chinese style corner frame decoration/design"
+              className="rotate-180 ms-auto"
+            />
+          </div>
+        </div>
         </div>
         
         {/* Product Showcase */}

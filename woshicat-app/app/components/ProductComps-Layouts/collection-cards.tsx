@@ -102,7 +102,7 @@ const CollectionCards: React.FC<CollectionType> = ({ collectionHandle }) => {
     <div className="flex justify-center items-center w-full h-fit relative overflow-hidden absolute top-0 sticky rounded-b-lg">
       <CoverHeader
         src={products[0].collectionImg} 
-        alt={products[0].collectionAlt}
+        alt={products[0].collectionAlt!}
         header={products[0].collectionTitle}
         additional="w-full h-full"
       />

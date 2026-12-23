@@ -20,7 +20,7 @@ const CoverHeader: React.FC<CoverHeaderProp> = ({ src, alt, header, additional }
             )}
             <Image
                 src={src}
-                alt={alt}
+                alt={alt!}
                 fill={true}
                 className={`object-cover h-full ${additional}`}
             />
