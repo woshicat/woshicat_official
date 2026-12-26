@@ -125,7 +125,7 @@ const CollectionCards: React.FC<CollectionType> = ({ collectionHandle }) => {
           className="ms-auto rotate-90"
         />
       </div>
-      <div className={`pt-4 relative grid grid-cols-2 w-full md:w-[90vw] mx-1 mx-auto lg:grid-cols-6 gap-1 fade-in ${!loading ? 'show' : ''} `}>
+      <div className={`pt-4 relative grid grid-cols-2 w-full max-md:p-10 md:w-[90vw] mx-1 mx-auto lg:grid-cols-6 gap-1 fade-in ${!loading ? 'show' : ''} `}>
         {products.map((product) => (
           // Render each product item
           <FadeInImage key={product.handle}>

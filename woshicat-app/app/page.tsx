@@ -32,7 +32,7 @@ const Home = () => {
           {/* Winter 2026/27 Sale */}
           <div className="flex relative justify-center items-end h-screen w-screen">
             <Image
-                src="https://cdn.shopify.com/s/files/1/0901/4794/6795/files/Winter_Animation_Woshi_v2.gif?v=1797393825"
+                src="https://cdn.shopify.com/s/files/1/0901/4794/6795/files/Winter_Animation_Woshi_v2.gif?v=1798236734"
                 alt="Yoyo winter snow-yo-man"
                 width={4000}
                 height={1}
@@ -284,7 +284,7 @@ const Home = () => {
                 width={1000}
                 height={1}
                 alt="Yoyo"
-                className="absolute bottom-0 -left-50 object-contain w-full"
+                className="absolute bottom-0 -left-25 lg:-left-50 object-contain w-full"
               />
               <h3 className="">{`Yoyo's Collection List`}</h3>
             </Link>  
